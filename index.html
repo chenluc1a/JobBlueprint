@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>직무별 산출물 & 역량 로드맵 가이드 v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f7f5f0;--bg2:#eeebe3;--bg3:#e4e0d5;
+  --surface:#fff;--border:#d8d3c8;
+  --text:#1a1814;--text2:#5a5650;--text3:#9a948c;
+  --dev:#1e4d8c;--pm:#8b3a0f;--data:#1a6b45;
+  --design:#7b2d5e;--mkt:#4a3282;--ops:#1a5f6b;
+  --solo:#b5520a;--sched:#3d3d3d;
+  --green:#16a34a;--r:10px;--r-sm:6px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7}
+
+/* ── HERO ── */
+.hero{background:var(--text);color:var(--bg);padding:64px 48px 52px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.025) 39px,rgba(255,255,255,.025) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,.025) 39px,rgba(255,255,255,.025) 40px)}
+.hi{position:relative;max-width:960px;margin:0 auto}
+.hero-eye{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:14px}
+.hero h1{font-family:'Noto Serif KR',serif;font-size:clamp(26px,4vw,48px);font-weight:700;line-height:1.2;margin-bottom:12px;letter-spacing:-1px}
+.hero h1 em{color:rgba(255,255,255,.32);font-style:normal}
+.hero p{font-size:13.5px;color:rgba(255,255,255,.5);max-width:520px;margin-bottom:32px;line-height:1.85}
+.hs{display:flex;flex-wrap:wrap;border:1px solid rgba(255,255,255,.1);border-radius:var(--r);overflow:hidden;width:fit-content}
+.hst{padding:14px 26px;border-right:1px solid rgba(255,255,255,.08);text-align:center}
+.hst:last-child{border-right:none}
+.hst b{display:block;font-family:'DM Mono',monospace;font-size:24px;font-weight:500;color:#fff}
+.hst span{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:1px}
+
+/* ── LEGEND ── */
+.legend{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-sm);padding:12px 18px;margin-top:24px;display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.legend-title{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);flex-shrink:0;padding-top:2px}
+.legend-items{display:flex;gap:16px;flex-wrap:wrap}
+.li{display:flex;align-items:center;gap:6px;font-size:11.5px;color:rgba(255,255,255,.55)}
+.li-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:200;background:rgba(247,245,240,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.ni{max-width:1200px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 18px}
+.ni::-webkit-scrollbar{display:none}
+.nb{display:flex;align-items:center;gap:6px;padding:14px 16px;font-size:12px;font-weight:500;font-family:'Noto Sans KR',sans-serif;color:var(--text3);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:all .16s}
+.nb .nd{width:6px;height:6px;border-radius:50%;flex-shrink:0;opacity:.3;transition:opacity .16s}
+.nb:hover{color:var(--text)}
+.nb.active{color:var(--text);font-weight:700}
+.nb.active .nd{opacity:1}
+.nb[data-t="dev"].active{border-bottom-color:var(--dev)}
+.nb[data-t="pm"].active{border-bottom-color:var(--pm)}
+.nb[data-t="data"].active{border-bottom-color:var(--data)}
+.nb[data-t="design"].active{border-bottom-color:var(--design)}
+.nb[data-t="mkt"].active{border-bottom-color:var(--mkt)}
+.nb[data-t="ops"].active{border-bottom-color:var(--ops)}
+.nb[data-t="solo"].active{border-bottom-color:var(--solo)}
+.nb[data-t="sched"].active{border-bottom-color:var(--sched)}
+
+/* ── MAIN ── */
+.main{max-width:1200px;margin:0 auto;padding:40px 20px 80px}
+.panel{display:none}
+.panel.active{display:block;animation:fu .2s ease}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── PANEL HEADER ── */
+.ph{display:flex;align-items:flex-start;gap:16px;margin-bottom:32px;padding:26px 30px;border-radius:var(--r);border:1px solid var(--border)}
+.ph-icon{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.ph-title{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;margin-bottom:3px}
+.ph-sub{font-size:11.5px;color:var(--text3)}
+.ph-focus{font-size:11.5px;color:var(--text2);margin-top:5px;font-style:italic}
+.ph-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.ptag{font-size:10px;padding:2px 8px;border-radius:20px;font-family:'DM Mono',monospace;border:1px solid}
+
+/* ── SECTION ── */
+.sb{margin-bottom:40px}
+.sl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sl::after{content:'';flex:1;height:1px;background:var(--border)}
+.st{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:600;margin-bottom:3px}
+.sd{font-size:13px;color:var(--text2);margin-bottom:16px}
+
+/* ── CRITERIA BOX ── */
+.criteria{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.crit{font-size:11px;padding:5px 12px;border-radius:6px;border:1px solid;display:flex;align-items:center;gap:5px}
+.crit-label{font-weight:700;font-family:'DM Mono',monospace}
+
+/* ── ROLE FOCUS TABS ── */
+.role-tabs{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.rtab{padding:6px 14px;font-size:11.5px;font-family:'Noto Sans KR',sans-serif;border-radius:6px;border:1px solid var(--border);background:var(--surface);cursor:pointer;color:var(--text2);transition:all .15s}
+.rtab.active{color:#fff;border-color:transparent}
+.role-block{display:none}
+.role-block.active{display:block}
+
+/* ── TABLE ── */
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{background:var(--bg2)}
+th{padding:9px 13px;text-align:left;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);font-family:'DM Mono',monospace;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:11px 13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(0,0,0,.012)}
+.tn{font-weight:600;color:var(--text);font-size:13px;margin-bottom:2px}
+.td2{font-size:11px;color:var(--text2)}
+.abbr{font-size:10.5px;color:var(--text3);font-family:'DM Mono',monospace}
+
+/* ── BADGES ── */
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;font-family:'DM Mono',monospace;white-space:nowrap}
+.bm{background:#fee2e2;color:#b91c1c}
+.br{background:#fef3c7;color:#92400e}
+.bo{background:#f3f4f6;color:#6b7280}
+.bp{background:var(--bg2);color:var(--text2);border:1px solid var(--border)}
+
+/* ── DELIVERABLE CARDS ── */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:11px}
+.dcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;transition:box-shadow .16s,transform .16s}
+.dcard:hover{box-shadow:0 4px 14px rgba(0,0,0,.07);transform:translateY(-2px)}
+.dcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.dcard-name{font-weight:700;font-size:13px}
+.dcard-desc{font-size:12px;color:var(--text2);line-height:1.55}
+.dcard-foot{margin-top:9px;display:flex;gap:4px;flex-wrap:wrap}
+.mt{font-size:10px;padding:2px 7px;border-radius:4px;background:var(--bg2);color:var(--text2);font-family:'DM Mono',monospace}
+
+/* ── ROADMAP ── */
+.rstages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:720px){.rstages{grid-template-columns:1fr}}
+.rcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.rhead{padding:13px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.rnum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:11px;color:#fff;flex-shrink:0}
+.rtitle{font-weight:700;font-size:13px}
+.rperiod{font-size:11px;color:var(--text3);margin-top:1px}
+.rbody{padding:14px 16px}
+.skg{margin-bottom:11px}
+.skg:last-child{margin-bottom:0}
+.skg-t{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:5px}
+.skl{list-style:none}
+.skl li{font-size:12px;color:var(--text2);padding:2px 0 2px 12px;position:relative;line-height:1.5}
+.skl li::before{content:'–';position:absolute;left:0;color:var(--border)}
+.ms{margin-top:12px;padding:9px 12px;border-radius:var(--r-sm);font-size:11.5px;font-weight:500;line-height:1.5;border-left:3px solid}
+
+/* ── TOOLS ── */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px}
+.tcat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:13px 15px}
+.tcat-t{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-family:'DM Mono',monospace;color:var(--text3);margin-bottom:7px}
+.tpills{display:flex;flex-wrap:wrap;gap:4px}
+.tp{font-size:11px;padding:3px 8px;border-radius:4px;background:var(--bg2);color:var(--text);border:1px solid var(--border);font-family:'DM Mono',monospace}
+
+/* ── DATA ROLE BLOCKS ── */
+.data-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.data-block-head{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.data-block-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.data-block-body{padding:16px 18px}
+
+/* ── TEMPLATE SYSTEM ── */
+.tmpl-list{display:flex;flex-direction:column;gap:9px}
+.tmpl-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.tmpl-hd{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;cursor:pointer;user-select:none;transition:background .14s}
+.tmpl-hd:hover{background:var(--bg)}
+.tmpl-hl{display:flex;align-items:center;gap:9px}
+.tmpl-ic{font-size:15px}
+.tmpl-nm{font-weight:700;font-size:13px}
+.tmpl-ds{font-size:11px;color:var(--text3);margin-top:1px}
+.tmpl-cv{font-size:11px;color:var(--text3);transition:transform .18s;flex-shrink:0}
+.tmpl-item.open .tmpl-cv{transform:rotate(90deg)}
+.tmpl-bd{display:none;border-top:1px solid var(--border)}
+.tmpl-item.open .tmpl-bd{display:block}
+.tmpl-act{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:var(--bg2);border-bottom:1px solid var(--border)}
+.tmpl-act span{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace}
+.cbtn{display:flex;align-items:center;gap:5px;padding:5px 13px;background:var(--text);color:#fff;border:none;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:background .14s}
+.cbtn:hover{background:#333}
+.cbtn.ok{background:var(--green)}
+.tmpl-code{margin:0;padding:18px 20px;font-family:'DM Mono',monospace;font-size:11px;line-height:1.9;background:#1a1814;color:#e8e4dc;overflow-x:auto;white-space:pre;max-height:500px;overflow-y:auto}
+.tmpl-code::-webkit-scrollbar{width:5px;height:5px}
+.tmpl-code::-webkit-scrollbar-track{background:rgba(255,255,255,.04)}
+.tmpl-code::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
+
+/* ── CALLOUT ── */
+.callout{border-radius:var(--r);padding:13px 17px;font-size:13px;line-height:1.7;border-left:4px solid;margin-bottom:16px;display:flex;gap:10px}
+.callout-icon{font-size:15px;flex-shrink:0;margin-top:2px}
+.callout strong{font-weight:700;display:block;margin-bottom:1px}
+
+/* ── SOLO TIMELINE ── */
+.stl{position:relative;padding-left:26px}
+.stl::before{content:'';position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--solo),rgba(181,82,10,.12))}
+.sphase{position:relative;margin-bottom:24px}
+.sphase:last-child{margin-bottom:0}
+.sdot{position:absolute;left:-26px;top:15px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;font-family:'DM Mono',monospace;border:2.5px solid var(--bg)}
+.scard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.scard-h{padding:13px 18px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.spname{font-weight:700;font-size:13.5px}
+.spperiod{font-size:11px;color:var(--text3);margin-top:2px}
+.sdur{font-family:'DM Mono',monospace;font-size:10px;padding:2px 8px;border-radius:20px;background:#fff8f0;color:var(--solo);border:1px solid #f0c090;white-space:nowrap;flex-shrink:0}
+.scard-b{padding:14px 18px}
+.scols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:580px){.scols{grid-template-columns:1fr}}
+.scol-t{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:7px}
+.stasks{list-style:none}
+.stasks li{font-size:12px;color:var(--text2);padding:3px 0 3px 14px;position:relative;line-height:1.5;border-bottom:1px solid var(--bg2)}
+.stasks li:last-child{border-bottom:none}
+.stasks li::before{content:'▸';position:absolute;left:0;color:var(--solo);font-size:10px;top:4px}
+.sdels{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.stag{font-size:10px;padding:2px 7px;border-radius:4px;font-family:'DM Mono',monospace;background:#fff8f0;color:var(--solo);border:1px solid #f0c090}
+.stip{margin-top:11px;padding:9px 13px;background:#fff8f0;border-radius:var(--r-sm);border-left:3px solid var(--solo);font-size:12px;color:var(--text2)}
+.stip strong{color:var(--solo);font-weight:700}
+
+/* ── SOLO GATE (단계 이동 기준) ── */
+.sgate{margin-top:11px;padding:10px 14px;background:#f0f9f4;border-radius:var(--r-sm);border:1px solid #a8dfc5}
+.sgate-t{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--data);font-family:'DM Mono',monospace;margin-bottom:6px}
+.sgate ul{list-style:none}
+.sgate li{font-size:11.5px;color:#1a5c3a;padding:2px 0 2px 14px;position:relative}
+.sgate li::before{content:'✓';position:absolute;left:0;color:var(--data);font-size:10px}
+
+/* ── SOLO DONT ── */
+.donts{background:var(--surface);border:1px solid #fca5a5;border-radius:var(--r);padding:18px 20px}
+.donts-t{font-size:12px;font-weight:700;color:#b91c1c;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.dont-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.dont-list li{font-size:12px;color:var(--text2);padding:7px 10px 7px 28px;position:relative;background:#fff5f5;border-radius:var(--r-sm);line-height:1.55}
+.dont-list li::before{content:'✕';position:absolute;left:10px;top:8px;color:#dc2626;font-size:11px;font-weight:700}
+.dont-list li strong{display:block;font-weight:600;color:#b91c1c;font-size:11px;margin-bottom:1px}
+
+/* ── SCHED CARDS ── */
+.scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.scrd{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.scrd-h{padding:13px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.scrd-t{font-weight:700;font-size:13px}
+.scycle{font-family:'DM Mono',monospace;font-size:10px;padding:2px 7px;background:var(--bg2);border-radius:4px;color:var(--text3)}
+.scrd-b{padding:13px 16px}
+.sitems{list-style:none}
+.sitems li{font-size:12px;color:var(--text2);padding:4px 0 4px 15px;position:relative;border-bottom:1px solid var(--bg2);line-height:1.5}
+.sitems li:last-child{border-bottom:none}
+.sitems li::before{content:'';position:absolute;left:4px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--border)}
+
+/* ── DOC FLOW ── */
+.doc-flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:0;margin-bottom:24px;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.df-step{flex:1;min-width:130px;padding:14px 16px;border-right:1px solid var(--border);position:relative}
+.df-step:last-child{border-right:none}
+.df-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin-bottom:4px}
+.df-title{font-size:12px;font-weight:700;margin-bottom:3px}
+.df-doc{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace}
+
+/* ── TWO-COL ── */
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.twocol{grid-template-columns:1fr}}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:26px;font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);border-top:1px solid var(--border);letter-spacing:1px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:580px){
+  .hero{padding:40px 20px 34px}
+  .ph{flex-direction:column}
+  .hst{padding:11px 18px}
+  .main{padding:26px 14px 60px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hi">
+    <p class="hero-eye">Job Deliverables & Roadmap Guide · v3.0</p>
+    <h1>직무별 산출물 &amp;<br><em>역량 로드맵</em> 가이드</h1>
+    <p>6개 직무의 핵심 산출물·실무 문서·역량 로드맵·복사형 템플릿을 균형 있게 정리했습니다.<br>1인 개발자 전 사이클 로드맵 포함.</p>
+    <div class="hs">
+      <div class="hst"><b>8</b><span>탭</span></div>
+      <div class="hst"><b>6</b><span>직무</span></div>
+      <div class="hst"><b>50+</b><span>산출물</span></div>
+      <div class="hst"><b>25+</b><span>복사 템플릿</span></div>
+    </div>
+    <div class="legend">
+      <span class="legend-title">뱃지 기준</span>
+      <div class="legend-items">
+        <div class="li"><div class="li-dot" style="background:#b91c1c"></div><span><strong style="color:rgba(255,255,255,.75)">필수</strong> — 대부분의 실무 환경에서 기본으로 요구됨</span></div>
+        <div class="li"><div class="li-dot" style="background:#92400e"></div><span><strong style="color:rgba(255,255,255,.75)">권장</strong> — 팀 규모·운영 복잡도·프로젝트 단계에 따라 필요</span></div>
+        <div class="li"><div class="li-dot" style="background:#6b7280"></div><span><strong style="color:rgba(255,255,255,.75)">선택</strong> — 특정 산업·조직·규모에서 유용</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="ni">
+    <button class="nb active" data-t="dev"    onclick="sw('dev',this)"><span class="nd" style="background:var(--dev)"></span>💻 개발</button>
+    <button class="nb"        data-t="pm"     onclick="sw('pm',this)"><span class="nd" style="background:var(--pm)"></span>📋 기획/PM</button>
+    <button class="nb"        data-t="data"   onclick="sw('data',this)"><span class="nd" style="background:var(--data)"></span>📊 데이터</button>
+    <button class="nb"        data-t="design" onclick="sw('design',this)"><span class="nd" style="background:var(--design)"></span>🎨 디자인</button>
+    <button class="nb"        data-t="mkt"    onclick="sw('mkt',this)"><span class="nd" style="background:var(--mkt)"></span>📣 마케팅</button>
+    <button class="nb"        data-t="ops"    onclick="sw('ops',this)"><span class="nd" style="background:var(--ops)"></span>🏗️ 인프라</button>
+    <button class="nb"        data-t="solo"   onclick="sw('solo',this)"><span class="nd" style="background:var(--solo)"></span>🧑‍💻 1인 개발자</button>
+    <button class="nb"        data-t="sched"  onclick="sw('sched',this)"><span class="nd" style="background:var(--sched)"></span>📅 일정·템플릿</button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ══════════════════════════════════
+     TAB: 개발
+══════════════════════════════════ -->
+<div id="t-dev" class="panel active">
+  <div class="ph" style="background:#edf2ff;border-color:#c7d8f5">
+    <div class="ph-icon" style="background:var(--dev);color:#fff">💻</div>
+    <div>
+      <div class="ph-title" style="color:var(--dev)">소프트웨어 개발자</div>
+      <div class="ph-sub">Frontend · Backend · Fullstack · Mobile</div>
+      <div class="ph-focus">이 가이드는 역할 공통 기반을 다루며, 하단 직군별 초점 섹션에서 차이를 설명합니다.</div>
+      <div class="ph-tags">
+        <span class="ptag" style="background:#dce8ff;color:var(--dev);border-color:#b3cbf0">API 설계</span>
+        <span class="ptag" style="background:#dce8ff;color:var(--dev);border-color:#b3cbf0">시스템 설계</span>
+        <span class="ptag" style="background:#dce8ff;color:var(--dev);border-color:#b3cbf0">TDD</span>
+        <span class="ptag" style="background:#dce8ff;color:var(--dev);border-color:#b3cbf0">CI/CD</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Core Deliverables</div>
+    <div class="st">핵심 산출물</div>
+    <div class="sd">실제 업무에서 생성·제출하는 결과물 전반. 코드부터 인프라 자동화까지 포함합니다.</div>
+    <div class="dgrid">
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">소스코드 / 레포지토리</span><span class="badge bm">필수</span></div><div class="dcard-desc">Git Flow 또는 Trunk-based 브랜치 전략. 커밋 컨벤션(Gitmoji, Conventional Commits) 준수. PR 단위 코드 리뷰.</div><div class="dcard-foot"><span class="mt">전 기간</span><span class="mt">GitHub/GitLab</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">API 명세서 (OpenAPI)</span><span class="badge bm">필수</span></div><div class="dcard-desc">엔드포인트·파라미터·응답·에러 코드 문서화. Swagger UI로 시각화. FE·BE 간 인터페이스 계약서 역할.</div><div class="dcard-foot"><span class="mt">개발</span><span class="mt">Swagger</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">기술 설계 문서 (Tech Spec)</span><span class="badge bm">필수</span></div><div class="dcard-desc">시스템 아키텍처·기술 스택 선택 근거·데이터 흐름·ERD·시퀀스 다이어그램 포함. <em>주의: TDD는 테스트 주도 개발(Test-Driven Development)과 혼동되므로 Tech Spec 또는 설계서로 표기.</em></div><div class="dcard-foot"><span class="mt">설계</span><span class="mt">Notion/Confluence</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">테스트 코드</span><span class="badge bm">필수</span></div><div class="dcard-desc">단위(Unit)·통합(Integration)·E2E 계층 분리. 핵심 비즈니스 로직과 주요 사용자 플로우 중심으로 작성. 커버리지 70~80% 수준 권장 (팀 상황에 따라 조정).</div><div class="dcard-foot"><span class="mt">개발</span><span class="mt">Jest/pytest</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">README.md</span><span class="badge bm">필수</span></div><div class="dcard-desc">신규 팀원이 짧은 시간 안에 로컬 환경을 재현할 수 있도록 설치·실행·환경 변수 정보를 명확히 제공.</div><div class="dcard-foot"><span class="mt">착수</span><span class="mt">Markdown</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">ERD / DB 설계서</span><span class="badge bm">필수</span></div><div class="dcard-desc">테이블 관계·인덱스·제약조건 명세. 마이그레이션 근거 문서. dbdiagram.io 또는 draw.io로 시각화.</div><div class="dcard-foot"><span class="mt">설계</span><span class="mt">dbdiagram.io</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">CI/CD 파이프라인</span><span class="badge bm">필수</span></div><div class="dcard-desc">자동 빌드·테스트·배포 워크플로우. Blue/Green 또는 Canary 배포 전략. 환경별(dev/stage/prod) 분리.</div><div class="dcard-foot"><span class="mt">개발</span><span class="mt">GitHub Actions</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">릴리즈 노트 / CHANGELOG</span><span class="badge br">권장</span></div><div class="dcard-desc">버전별 신규 기능·변경사항·버그 픽스·마이그레이션 가이드. Semantic Versioning(SemVer) 적용.</div><div class="dcard-foot"><span class="mt">배포</span><span class="mt">CHANGELOG.md</span></div></div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Key Documents</div>
+    <div class="st">핵심 문서</div>
+    <div class="sd">설명·전달·기록 목적의 텍스트 기반 문서. 산출물(결과물)과 구분하여 관리합니다.</div>
+    <div class="tw"><table>
+      <thead><tr><th>문서명</th><th>용도</th><th>시점</th><th>우선순위</th></tr></thead>
+      <tbody>
+        <tr><td><div class="tn">요구사항 명세서 <span class="abbr">(SRS: Software Requirements Spec)</span></div><div class="td2">기능·비기능 요구사항 전체 정의</div></td><td>개발 방향 정렬, 검수 기준</td><td><span class="badge bp">착수</span></td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">기술 설계 문서 <span class="abbr">(Tech Spec / ADR)</span></div><div class="td2">아키텍처 결정 근거·구조 설명</div></td><td>기술 부채 예방, 온보딩 자료</td><td><span class="badge bp">설계</span></td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">코드 컨벤션 가이드</div><div class="td2">네이밍·포맷팅·주석·PR 규칙</div></td><td>팀 내 코드 스타일 통일</td><td><span class="badge bp">착수</span></td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">브랜치 전략 문서</div><div class="td2">Git Flow / Trunk-based 규칙 정의</div></td><td>협업 혼선 방지</td><td><span class="badge bp">착수</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">환경 변수 정책 <span class="abbr">(.env.example)</span></div><div class="td2">필요한 환경 변수 목록과 설명 (값 제외)</div></td><td>배포 환경 설정 실수 방지</td><td><span class="badge bp">착수</span></td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">테스트 계획서</div><div class="td2">QA 시나리오·커버리지 목표·환경</div></td><td>품질 기준 명확화, 출시 판단 근거</td><td><span class="badge bp">개발</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">에러 코드 정책</div><div class="td2">에러 코드 체계·메시지 규칙 정의</div></td><td>일관된 에러 처리, 디버깅 효율화</td><td><span class="badge bp">개발</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">보안 체크리스트</div><div class="td2">OWASP Top10 기준 취약점 점검</div></td><td>보안 사고 예방, 컴플라이언스</td><td><span class="badge bp">개발/운영</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">코드 리뷰 가이드</div><div class="td2">리뷰 기준·코멘트 규칙·승인 조건</div></td><td>리뷰 품질 통일, 피드백 문화 형성</td><td><span class="badge bp">착수</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">성능 개선 보고서</div><div class="td2">병목 분석·최적화 전후 지표 비교</div></td><td>의사결정 근거, 다음 최적화 방향</td><td><span class="badge bp">운영</span></td><td><span class="badge bo">선택</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Role Focus</div>
+    <div class="st">직군별 핵심 초점</div>
+    <div class="sd">Frontend / Backend / Mobile은 공통 기반 위에서 각자의 강조점이 다릅니다.</div>
+    <div class="twocol">
+      <div class="data-block">
+        <div class="data-block-head" style="background:#edf2ff"><div class="data-block-icon" style="background:#1e4d8c;color:#fff">FE</div><div><div class="tn">Frontend 개발자</div><div class="td2">컴포넌트 설계 · 상태 관리 · 성능</div></div></div>
+        <div class="data-block-body">
+          <ul class="skl">
+            <li>컴포넌트 설계서 (Props, 상태, 이벤트 명세)</li>
+            <li>상태 관리 구조도 (Zustand/Redux 흐름)</li>
+            <li>반응형·크로스 브라우저 지원 기준</li>
+            <li>접근성(WCAG) 준수 체크리스트</li>
+            <li>Lighthouse 성능 스코어 추적</li>
+            <li>Core Web Vitals (LCP, CLS, INP) 기준</li>
+          </ul>
+        </div>
+      </div>
+      <div class="data-block">
+        <div class="data-block-head" style="background:#e8f4f0"><div class="data-block-icon" style="background:#1a6b45;color:#fff">BE</div><div><div class="tn">Backend 개발자</div><div class="td2">API 설계 · 트랜잭션 · 인증·인가</div></div></div>
+        <div class="data-block-body">
+          <ul class="skl">
+            <li>API 명세서 (OpenAPI 3.0 기반)</li>
+            <li>인증·인가 설계 문서 (JWT / OAuth 2.0)</li>
+            <li>DB 트랜잭션 설계 및 격리 수준 정의</li>
+            <li>캐싱 전략 문서 (Redis, CDN 계층)</li>
+            <li>비동기 작업 처리 흐름 (Queue, Worker)</li>
+            <li>API 에러 코드 및 응답 규격</li>
+          </ul>
+        </div>
+      </div>
+      <div class="data-block">
+        <div class="data-block-head" style="background:#fdf0f8"><div class="data-block-icon" style="background:#7b2d5e;color:#fff">MOB</div><div><div class="tn">Mobile 개발자</div><div class="td2">앱 배포 · 디바이스 대응 · 상태 복구</div></div></div>
+        <div class="data-block-body">
+          <ul class="skl">
+            <li>앱스토어 배포 가이드 (iOS/Android 규칙)</li>
+            <li>디바이스·OS 버전 지원 매트릭스</li>
+            <li>앱 상태 복구 전략 (백그라운드/킬/재시작)</li>
+            <li>딥링크 / 유니버설링크 명세</li>
+            <li>푸시 알림 시나리오 정의</li>
+            <li>오프라인 대응 전략 문서</li>
+          </ul>
+        </div>
+      </div>
+      <div class="data-block">
+        <div class="data-block-head" style="background:#fff8f0"><div class="data-block-icon" style="background:var(--solo);color:#fff">FS</div><div><div class="tn">Fullstack 개발자</div><div class="td2">인터페이스 연결 · 전체 구조 · 운영 흐름</div></div></div>
+        <div class="data-block-body">
+          <ul class="skl">
+            <li>FE-BE 인터페이스 계약서 (API + 타입)</li>
+            <li>데이터 흐름도 (클라이언트→서버→DB)</li>
+            <li>배포 아키텍처 다이어그램</li>
+            <li>모노레포 구조 및 공유 패키지 설계</li>
+            <li>환경 변수·시크릿 관리 정책</li>
+            <li>비용 최적화 기준 (Cloud spend)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Templates</div>
+    <div class="st">문서 템플릿</div>
+    <div class="tmpl-list">
+      <div class="tmpl-item" id="dev-srs">
+        <div class="tmpl-hd" onclick="tog('dev-srs')"><div class="tmpl-hl"><span class="tmpl-ic">📄</span><div><div class="tmpl-nm">요구사항 명세서 (SRS)</div><div class="tmpl-ds">소프트웨어 기능·비기능 요구사항을 체계적으로 정의하는 문서</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>SRS · Software Requirements Specification</span><button class="cbtn" onclick="cp('dev-srs',this)">📋 복사</button></div>
+<pre class="tmpl-code"># 요구사항 명세서 (SRS)
+# Software Requirements Specification
+
+프로젝트명: [프로젝트명]
+버전: v1.0  |  작성일: YYYY-MM-DD  |  작성자: [이름]  |  승인자: [이름]
+상태: 초안 / 리뷰중 / 승인
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 프로젝트 개요
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1.1 목적
+  - 이 문서의 목적:
+  - 해결하는 비즈니스 문제:
+
+1.2 범위
+  - 포함: (이번 버전에서 다루는 것)
+  - 제외: (이번 버전에서 다루지 않는 것)
+
+1.3 용어 정의
+  | 용어 | 정의                     |
+  |------|--------------------------|
+  |      |                          |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. 기능 요구사항 (Functional Requirements)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## FR-001: [기능명]
+- 설명: 사용자는 [행동]을 할 수 있어야 한다.
+- 우선순위: Must / Should / Could / Won't (MoSCoW)
+- 입력:
+- 처리:
+- 출력:
+- 예외 처리:
+
+## FR-002: [기능명]
+(동일 구조 반복)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. 비기능 요구사항 (Non-Functional Requirements)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3.1 성능
+  - 응답 시간: p95 기준 [N]ms 이하 (팀 상황에 맞게 조정)
+  - 처리량: 초당 [N]건 이상
+  - 가용성: [N]% 이상
+
+3.2 보안
+  - 인증: JWT / OAuth 2.0 / 세션 (선택)
+  - 암호화: HTTPS 필수, 민감 데이터 AES-256 권장
+  - 접근 제어: RBAC (역할 기반 접근 제어)
+
+3.3 유지보수성
+  - 테스트 커버리지: 70~80% 권장 (비즈니스 로직 중심)
+  - 배포 주기: [N]회/주
+  - 문서화 기준:
+
+3.4 확장성
+  - 목표 동시 접속자:
+  - 스케일 아웃 방식:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. 제약 사항
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- 기술 스택 제약:
+- 예산:
+- 일정:
+- 법적/규제:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. 변경 이력
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+| 버전 | 날짜       | 변경 내용 | 작성자 |
+|------|------------|-----------|--------|
+| v1.0 | YYYY-MM-DD | 최초 작성 |        |</pre></div>
+      </div>
+
+      <div class="tmpl-item" id="dev-api">
+        <div class="tmpl-hd" onclick="tog('dev-api')"><div class="tmpl-hl"><span class="tmpl-ic">🔌</span><div><div class="tmpl-nm">API 엔드포인트 명세</div><div class="tmpl-ds">REST API 하나를 완전하게 기술하는 표준 명세 양식</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>API Specification · REST Endpoint</span><button class="cbtn" onclick="cp('dev-api',this)">📋 복사</button></div>
+<pre class="tmpl-code">## POST /api/v1/[resource]
+> [이 엔드포인트의 한 줄 설명]
+
+인증: Bearer Token (JWT) 필요
+권한: ROLE_USER / ROLE_ADMIN / 없음
+
+── Request ─────────────────────────────
+Headers:
+  Content-Type: application/json
+  Authorization: Bearer {access_token}
+
+Body:
+  {
+    "field1": "string",    // 필수 | 설명 | 최대 100자
+    "field2": 0,           // 필수 | 설명 | 정수, 1~100
+    "field3": "string"     // 선택 | 설명 | 기본값: null
+  }
+
+── Response ─────────────────────────────
+✅ 201 Created
+  {
+    "success": true,
+    "data": { "id": "uuid", "createdAt": "ISO8601" },
+    "message": "생성되었습니다."
+  }
+
+❌ 에러 케이스
+  400 Bad Request     — 유효성 검사 실패
+  {
+    "success": false,
+    "error": {
+      "code": "VALIDATION_ERROR",
+      "message": "field1은 필수입니다.",
+      "details": [{ "field": "field1", "message": "required" }]
+    }
+  }
+  401 Unauthorized    — 토큰 없음 또는 만료
+  403 Forbidden       — 권한 부족
+  404 Not Found       — 리소스 없음
+  409 Conflict        — 중복 데이터
+  500 Internal Error  — 서버 오류
+
+── 예시 (cURL) ──────────────────────────
+curl -X POST https://api.example.com/api/v1/resource \
+  -H "Authorization: Bearer eyJ..." \
+  -H "Content-Type: application/json" \
+  -d '{"field1":"test","field2":10}'
+
+── 변경 이력 ─────────────────────────────
+v1.0 (YYYY-MM-DD): 최초 작성</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Career Roadmap</div><div class="st">역량 성장 로드맵</div>
+    <div class="rstages">
+      <div class="rcard"><div class="rhead" style="background:#edf2ff"><div class="rnum" style="background:var(--dev)">J</div><div><div class="rtitle">Junior</div><div class="rperiod">0 – 2년 차</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">기초</div><ul class="skl"><li>주력 언어 숙달 (Python/Java/TS)</li><li>자료구조·알고리즘 기초</li><li>Git·PR·코드 리뷰 협업</li><li>REST API CRUD 구현</li><li>기초 DB 설계 (ERD)</li><li>Docker 기초, 단위 테스트</li></ul></div><div class="ms" style="background:#edf2ff;border-color:var(--dev);color:var(--dev)">🎯 소규모 서비스 독립 기획·개발·배포</div></div></div>
+      <div class="rcard"><div class="rhead" style="background:#e0e8f8"><div class="rnum" style="background:#1a3a6e">M</div><div><div class="rtitle">Mid-level</div><div class="rperiod">2 – 5년 차</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">설계 & 품질</div><ul class="skl"><li>시스템 설계 (캐싱·큐·이벤트)</li><li>DB 최적화 (인덱스, 쿼리 튜닝)</li><li>통합 테스트 자동화·TDD 실천</li><li>Kubernetes 운용·CI/CD 구축</li><li>APM·성능 프로파일링</li></ul></div><div class="ms" style="background:#e0e8f8;border-color:#1a3a6e;color:#1a3a6e">🎯 팀 기술 결정 주도·PR 리뷰 리드</div></div></div>
+      <div class="rcard"><div class="rhead" style="background:#d0dcf0"><div class="rnum" style="background:#102860">S</div><div><div class="rtitle">Senior</div><div class="rperiod">5년 차 이상</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">리더십 & 전략</div><ul class="skl"><li>대규모 시스템 아키텍처 결정</li><li>기술 리더십·팀 멘토링</li><li>SLO/SLA 설계·관찰가능성 구축</li><li>보안 설계·DR 계획 수립</li><li>Tech Radar·기술 표준화</li></ul></div><div class="ms" style="background:#d0dcf0;border-color:#102860;color:#102860">🎯 조직 전체 기술 방향 제시</div></div></div>
+    </div>
+  </div>
+
+  <div class="sb"><div class="sl">Tools</div><div class="st">필수 툴</div>
+    <div class="tgrid">
+      <div class="tcat"><div class="tcat-t">IDE</div><div class="tpills"><span class="tp">VS Code</span><span class="tp">IntelliJ</span><span class="tp">Cursor</span></div></div>
+      <div class="tcat"><div class="tcat-t">버전 관리</div><div class="tpills"><span class="tp">Git</span><span class="tp">GitHub</span><span class="tp">GitLab</span></div></div>
+      <div class="tcat"><div class="tcat-t">이슈 트래킹</div><div class="tpills"><span class="tp">JIRA</span><span class="tp">Linear</span><span class="tp">GitHub Issues</span></div></div>
+      <div class="tcat"><div class="tcat-t">API 테스트</div><div class="tpills"><span class="tp">Postman</span><span class="tp">Bruno</span><span class="tp">Insomnia</span></div></div>
+      <div class="tcat"><div class="tcat-t">CI/CD</div><div class="tpills"><span class="tp">GitHub Actions</span><span class="tp">Jenkins</span><span class="tp">ArgoCD</span></div></div>
+      <div class="tcat"><div class="tcat-t">모니터링</div><div class="tpills"><span class="tp">Sentry</span><span class="tp">Datadog</span><span class="tp">Grafana</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TAB: PM
+══════════════════════════════════ -->
+<div id="t-pm" class="panel">
+  <div class="ph" style="background:#fff4ed;border-color:#f0cdb0">
+    <div class="ph-icon" style="background:var(--pm);color:#fff">📋</div>
+    <div>
+      <div class="ph-title" style="color:var(--pm)">기획 / Product Manager</div>
+      <div class="ph-sub">Service Planner · Product Owner · Business Analyst</div>
+      <div class="ph-focus">PM은 문서 작성자가 아닌 문제 정의·우선순위·비즈니스 정렬 역할이 핵심입니다.</div>
+      <div class="ph-tags"><span class="ptag" style="background:#fde8d4;color:var(--pm);border-color:#f0cdb0">문제 정의</span><span class="ptag" style="background:#fde8d4;color:var(--pm);border-color:#f0cdb0">PRD</span><span class="ptag" style="background:#fde8d4;color:var(--pm);border-color:#f0cdb0">OKR/KPI</span><span class="ptag" style="background:#fde8d4;color:var(--pm);border-color:#f0cdb0">이해관계자 관리</span></div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Core Deliverables</div><div class="st">핵심 산출물</div>
+    <div class="dgrid">
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">기획서 / PRD</span><span class="badge bm">필수</span></div><div class="dcard-desc">제품 목표·문제 정의·기능 범위·성공 지표·비성공 기준 명세. 팀 전체 방향 정렬의 계약 문서.</div><div class="dcard-foot"><span class="mt">착수</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">기능 명세서 (FS)</span><span class="badge bm">필수</span></div><div class="dcard-desc">화면별 기능 동작·예외 처리·엣지 케이스·데이터 흐름 상세 기술. 개발팀과의 인터페이스 계약.</div><div class="dcard-foot"><span class="mt">기획</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">제품 로드맵</span><span class="badge bm">필수</span></div><div class="dcard-desc">분기별 기능 계획·우선순위 근거·릴리즈 일정. Now/Next/Later 또는 분기별 타임라인. 이해관계자 정렬용.</div><div class="dcard-foot"><span class="mt">기획</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">유저 스토리 맵</span><span class="badge bm">필수</span></div><div class="dcard-desc">"As a [유저] I want to [행동] so that [목적]" 형식. MVP 범위와 이후 릴리즈를 시각적으로 구분.</div><div class="dcard-foot"><span class="mt">기획</span><span class="mt">Miro/FigJam</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">KPI 대시보드</span><span class="badge bm">필수</span></div><div class="dcard-desc">MAU·전환율·리텐션·NPS 등 핵심 지표 모니터링. 주간/월간 리뷰 기준이자 의사결정 근거.</div><div class="dcard-foot"><span class="mt">운영</span><span class="mt">GA4/Amplitude</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">시장 분석 보고서</span><span class="badge br">권장</span></div><div class="dcard-desc">시장 규모(TAM/SAM/SOM)·경쟁사 포지셔닝·사용자 세그먼트 정의. 제품 방향의 비즈니스 근거.</div><div class="dcard-foot"><span class="mt">착수</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">우선순위 결정 문서</span><span class="badge br">권장</span></div><div class="dcard-desc">RICE(Reach·Impact·Confidence·Effort), ICE, MoSCoW 프레임워크 적용. 기능 선택의 설득 근거.</div><div class="dcard-foot"><span class="mt">기획</span></div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">릴리즈 회고 보고서</span><span class="badge br">권장</span></div><div class="dcard-desc">출시 후 KPI 달성률·교훈·개선점 정리. 다음 사이클 개선의 조직 학습 문서.</div><div class="dcard-foot"><span class="mt">완료 후</span></div></div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Key Documents</div><div class="st">핵심 문서</div>
+    <div class="tw"><table>
+      <thead><tr><th>문서명</th><th>용도</th><th>시점</th><th>우선순위</th></tr></thead>
+      <tbody>
+        <tr><td><div class="tn">프로젝트 헌장 <span class="abbr">(Project Charter)</span></div><div class="td2">목표·범위·이해관계자·예산·일정 요약</div></td><td>프로젝트 공식 착수 승인, 범위 기준점</td><td><span class="badge bp">착수</span></td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">OKR 문서</div><div class="td2">목표(Objective)와 핵심 결과(Key Result) 정의</div></td><td>분기별 팀 우선순위 정렬, 성과 평가</td><td><span class="badge bp">분기 착수</span></td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">이해관계자 맵 <span class="abbr">(Stakeholder Map)</span></div><div class="td2">의사결정자·영향자·실무자 분류 및 소통 방식</div></td><td>조율 전략 수립, 커뮤니케이션 계획</td><td><span class="badge bp">착수</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">의사결정 로그</div><div class="td2">주요 제품 결정 사항·근거·대안 기록</div></td><td>맥락 보존, 회고 시 판단 근거</td><td><span class="badge bp">수시</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">실험 백로그</div><div class="td2">A/B 테스트 가설·우선순위·결과 누적 관리</div></td><td>실험 기반 제품 개선 체계화</td><td><span class="badge bp">운영</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">사용자 리서치 요약</div><div class="td2">인터뷰·설문·UT 결과 핵심 인사이트</div></td><td>기능 우선순위 근거, 디자인 방향</td><td><span class="badge bp">기획</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">런칭 체크리스트</div><div class="td2">출시 전 개발·디자인·마케팅·법무 점검</div></td><td>누락 없는 출시, 팀별 책임 명확화</td><td><span class="badge bp">배포 전</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">리스크·의존성 관리표</div><div class="td2">기능별 리스크·외부 의존성 추적</div></td><td>지연·장애 조기 감지</td><td><span class="badge bp">기획</span></td><td><span class="badge br">권장</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Templates</div><div class="st">문서 템플릿</div>
+    <div class="tmpl-list">
+      <div class="tmpl-item" id="pm-prd">
+        <div class="tmpl-hd" onclick="tog('pm-prd')"><div class="tmpl-hl"><span class="tmpl-ic">📋</span><div><div class="tmpl-nm">PRD (Product Requirements Document)</div><div class="tmpl-ds">제품 방향과 요구사항을 팀 전체와 공유하는 핵심 기획 문서</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>PRD · Product Requirements Document</span><button class="cbtn" onclick="cp('pm-prd',this)">📋 복사</button></div>
+<pre class="tmpl-code"># PRD: [기능/제품명]
+버전: v1.0  |  작성일: YYYY-MM-DD  |  작성자: [이름]
+상태: 초안 / 리뷰중 / 승인 / 개발중 / 완료
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TL;DR (한 줄 요약)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[이 기능이 무엇인지, 왜 만드는지를 2~3문장으로]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 배경 및 문제 정의
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+현재 상황:
+
+사용자가 겪는 문제:
+  - 문제 1: [구체적 Pain Point]
+  - 문제 2:
+
+데이터/근거:
+  - [인터뷰 결과, 지표, 정량 데이터 등]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. 목표 및 성공 지표
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+목표:
+  - 주요 목표:
+  - 부목표:
+
+성공 지표 (KPI):
+  | 지표명      | 현재 값 | 목표 값 | 측정 방법      |
+  |-------------|---------|---------|----------------|
+  | 전환율      | 2.3%    | 4.0%    | GA4 이벤트     |
+  | 기능 사용률 | -       | 30%     | Amplitude      |
+
+비성공 기준 (Non-Goals):
+  - 이번 버전에서 하지 않는 것:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. 사용자 스토리
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+대상 유저: [페르소나명], [특성]
+
+핵심 시나리오:
+  As a [유저 유형],
+  I want to [행동/기능],
+  So that [달성하려는 목적].
+
+수용 기준 (AC):
+  - Given [상황] When [행동] Then [결과]
+  - Given [상황] When [행동] Then [결과]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. 기능 범위 (우선순위 프레임: MoSCoW)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Must (MVP):
+  - [ ] 기능 1 | RICE 점수: [N]
+  - [ ] 기능 2 | RICE 점수: [N]
+
+Should (V2):
+  - [ ] 기능 3
+
+Won't (이번 버전 제외):
+  - 기능 4 — 이유: [제외 근거]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. 디자인 및 기술 고려사항
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+디자인: [Figma 링크]
+기술 제약:
+의존성:
+  - 선행 작업:
+  - 연관 팀:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. 일정
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+기획 완료: YYYY-MM-DD
+개발 시작: YYYY-MM-DD
+QA:        YYYY-MM-DD
+출시:      YYYY-MM-DD
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. 리스크 및 의존성
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+| 리스크/의존성      | 확률 | 영향 | 대응             |
+|--------------------|------|------|------------------|
+|                    | 중   | 높음 |                  |</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb"><div class="sl">Career Roadmap</div><div class="st">역량 성장 로드맵</div>
+    <div class="rstages">
+      <div class="rcard"><div class="rhead" style="background:#fff4ed"><div class="rnum" style="background:var(--pm)">J</div><div><div class="rtitle">Junior PM</div><div class="rperiod">0 – 2년 차</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">기초 역량</div><ul class="skl"><li>요구사항 수집·기획서 작성</li><li>유저 스토리·기능 명세 작성</li><li>회의 운영·액션 아이템 추적</li><li>시장 조사·경쟁사 분석</li><li>JIRA/Notion 업무 관리</li></ul></div><div class="ms" style="background:#fff4ed;border-color:var(--pm);color:var(--pm)">🎯 기능 기획~출시 전 과정 경험</div></div></div>
+      <div class="rcard"><div class="rhead" style="background:#fce0cc"><div class="rnum" style="background:#6b2b08">M</div><div><div class="rtitle">Mid PM</div><div class="rperiod">2 – 5년 차</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">데이터 & 실험</div><ul class="skl"><li>사용자 인터뷰 설계·진행</li><li>RICE/ICE 우선순위 결정</li><li>SQL 기반 데이터 분석</li><li>A/B 테스트 설계·해석</li><li>이해관계자 설득·협상</li></ul></div><div class="ms" style="background:#fce0cc;border-color:#6b2b08;color:#6b2b08">🎯 데이터 기반 KPI 개선 경험</div></div></div>
+      <div class="rcard"><div class="rhead" style="background:#f8d0b8"><div class="rnum" style="background:#4a1c04">S</div><div><div class="rtitle">Senior / Head</div><div class="rperiod">5년 차 이상</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">전략 & 리더십</div><ul class="skl"><li>GTM(Go-to-Market) 전략 수립</li><li>0→1 제품 전략·포트폴리오 판단</li><li>C레벨 보고·이사회 소통</li><li>P&amp;L 관리·예산 편성</li><li>PM 조직 문화·채용</li></ul></div><div class="ms" style="background:#f8d0b8;border-color:#4a1c04;color:#4a1c04">🎯 조직 간 정렬·사업 전략 기여</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TAB: 데이터
+══════════════════════════════════ -->
+<div id="t-data" class="panel">
+  <div class="ph" style="background:#edfaf3;border-color:#a8dfc5">
+    <div class="ph-icon" style="background:var(--data);color:#fff">📊</div>
+    <div>
+      <div class="ph-title" style="color:var(--data)">데이터 직군</div>
+      <div class="ph-sub">Data Analyst · Data Engineer · ML Engineer</div>
+      <div class="ph-focus">직무 성격이 달라 분석형 / 엔지니어링형 / ML형으로 구분합니다. 공통 기초 위에서 각자의 초점이 다릅니다.</div>
+      <div class="ph-tags"><span class="ptag" style="background:#d4f4e4;color:var(--data);border-color:#a8dfc5">EDA</span><span class="ptag" style="background:#d4f4e4;color:var(--data);border-color:#a8dfc5">Pipeline</span><span class="ptag" style="background:#d4f4e4;color:var(--data);border-color:#a8dfc5">MLOps</span><span class="ptag" style="background:#d4f4e4;color:var(--data);border-color:#a8dfc5">비즈니스 해석</span></div>
+    </div>
+  </div>
+
+  <div class="callout" style="background:#f0faf5;border-color:var(--data)">
+    <span class="callout-icon">💡</span>
+    <div><strong>데이터 직무의 핵심 가치</strong>숫자를 뽑는 것이 아니라 <strong>의사결정에 연결하는 것</strong>이 핵심입니다. 인사이트는 항상 "그래서 무엇을 해야 하는가(액션 아이템)"까지 포함해야 합니다.</div>
+  </div>
+
+  <!-- 분석형 -->
+  <div class="sb">
+    <div class="sl">Data Analyst</div>
+    <div class="st">📈 분석형 — Data Analyst</div>
+    <div class="sd">EDA · 인사이트 리포트 · 대시보드 · 지표 정의서 중심</div>
+    <div class="dgrid">
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">EDA 보고서 <span class="abbr">(탐색적 데이터 분석)</span></span><span class="badge bm">필수</span></div><div class="dcard-desc">데이터 분포·결측값·이상치·변수 간 상관관계 분석. 비즈니스 인사이트 도출의 출발점. 숫자 나열이 아닌 패턴 해석에 초점.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">인사이트 리포트</span><span class="badge bm">필수</span></div><div class="dcard-desc">비즈니스 문제에 대한 데이터 기반 해답 + 구체적 액션 아이템. 비전공자도 이해할 수 있는 시각화 필수. 결론→근거→제안 순으로 작성.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">분석 대시보드</span><span class="badge bm">필수</span></div><div class="dcard-desc">핵심 지표 실시간 모니터링. 비즈니스팀 셀프 서비스가 목표. 지표 정의서와 연동 필수.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">지표 정의서 <span class="abbr">(Metrics Spec)</span></span><span class="badge bm">필수</span></div><div class="dcard-desc">DAU·전환율·리텐션 등 핵심 지표의 계산식·데이터 소스·제외 조건·담당팀 명세. 팀 간 지표 해석 불일치 방지.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">A/B 테스트 설계서</span><span class="badge br">권장</span></div><div class="dcard-desc">가설 정의·샘플 크기 계산·실험 기간·통계적 유의성 기준. 결과 해석 시 p-value, 신뢰구간, 실용적 유의성 모두 포함.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">데이터 사전 <span class="abbr">(Data Dictionary)</span></span><span class="badge bm">필수</span></div><div class="dcard-desc">테이블·컬럼 정의·비즈니스 의미·갱신 주기·담당자 명세. 공통 기준 문서로 전체 데이터 직군이 참조.</div></div>
+    </div>
+  </div>
+
+  <!-- 엔지니어링형 -->
+  <div class="sb">
+    <div class="sl">Data Engineer</div>
+    <div class="st">🔧 엔지니어링형 — Data Engineer</div>
+    <div class="sd">데이터 모델링 · ETL/ELT 파이프라인 · 데이터 웨어하우스 · 품질 검증 중심</div>
+    <div class="dgrid">
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">데이터 파이프라인 코드</span><span class="badge bm">필수</span></div><div class="dcard-desc">ETL(Extract·Transform·Load) / ELT 자동화 코드. 수집→변환→적재→검증 전 과정. Airflow DAG 기반 스케줄링 및 에러 처리.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">데이터 모델링 문서</span><span class="badge bm">필수</span></div><div class="dcard-desc">Star Schema / Snowflake Schema 설계. Fact·Dimension 테이블 정의. dbt 모델 구조 및 변환 로직 문서화.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">파이프라인 문서</span><span class="badge bm">필수</span></div><div class="dcard-desc">DAG 구조·스케줄·의존성·에러 처리·SLA 기준 명세. 운영 인수인계 및 장애 대응 기준 문서.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">데이터 품질 보고서</span><span class="badge br">권장</span></div><div class="dcard-desc">결측값·이상치·중복 데이터 점검 결과. 데이터 거버넌스 기준 준수 여부 확인. Great Expectations 등 자동화 권장.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">수집 기획서</span><span class="badge bm">필수</span></div><div class="dcard-desc">수집 목적·방법·저장 위치·보존 기간·법적 근거 명세. 개인정보 보호법(PIPA)·GDPR 준수 기초 문서.</div></div>
+    </div>
+  </div>
+
+  <!-- ML형 -->
+  <div class="sb">
+    <div class="sl">ML Engineer</div>
+    <div class="st">🤖 ML형 — ML Engineer / MLOps</div>
+    <div class="sd">실험 로그 · 모델 평가 보고서 · 서빙 문서 · 모델 모니터링 중심</div>
+    <div class="dgrid">
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">ML 모델 코드</span><span class="badge bm">필수</span></div><div class="dcard-desc">전처리·피처 엔지니어링·학습·평가·추론 파이프라인. 재현 가능한 실험 환경 보장 (random seed 고정, 버전 관리).</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">실험 로그</span><span class="badge bm">필수</span></div><div class="dcard-desc">ML 실험별 하이퍼파라미터·결과·비교 이력. MLflow 또는 W&amp;B로 자동화 추적. 재현성 보장의 핵심.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">모델 평가 보고서</span><span class="badge bm">필수</span></div><div class="dcard-desc">정확도·F1·AUC 등 성능 지표, 베이스라인 비교, 에러 분석, 편향성 점검. 배포 판단의 근거 문서.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">모델 카드 <span class="abbr">(Model Card)</span></span><span class="badge br">권장</span></div><div class="dcard-desc">모델 목적·성능·한계·학습 데이터·편향성 명세. AI 투명성 원칙 준수. 배포 전 리뷰 필수.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">모델 서빙 문서</span><span class="badge br">권장</span></div><div class="dcard-desc">추론 API 명세·레이턴시 SLA·스케일링 전략·배포 방식(Blue-Green/Canary) 정의.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">모델 모니터링 계획</span><span class="badge br">권장</span></div><div class="dcard-desc">데이터 드리프트·컨셉 드리프트 감지 기준. 재학습 트리거 조건. 모델 성능 지속 관찰 체계.</div></div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Templates</div><div class="st">문서 템플릿</div>
+    <div class="tmpl-list">
+      <div class="tmpl-item" id="data-eda">
+        <div class="tmpl-hd" onclick="tog('data-eda')"><div class="tmpl-hl"><span class="tmpl-ic">🔍</span><div><div class="tmpl-nm">EDA 분석 보고서</div><div class="tmpl-ds">탐색적 데이터 분석(EDA) 결과를 비즈니스 관점으로 정리하는 표준 구조</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>EDA Report · Exploratory Data Analysis</span><button class="cbtn" onclick="cp('data-eda',this)">📋 복사</button></div>
+<pre class="tmpl-code"># EDA (탐색적 데이터 분석) 보고서
+분석 주제: [주제]  |  작성일: YYYY-MM-DD  |  작성자: [이름]
+데이터 기간: YYYY-MM-DD ~ YYYY-MM-DD  |  소스: [소스명]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+0. 요약 (Executive Summary)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+핵심 발견 — 그래서 무엇을 해야 하는가:
+  1. [발견] → 권장 액션: [구체적 행동]
+  2. [발견] → 권장 액션:
+  3. [발견] → 권장 액션:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 데이터 개요
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+행 수: [N]건  |  컬럼 수: [N]개  |  수집 방법: [방법]
+
+주요 컬럼:
+  | 컬럼명     | 타입    | 비즈니스 의미 | 결측률 |
+  |------------|---------|---------------|--------|
+  | user_id    | INT     | 사용자 고유ID | 0%     |
+  | revenue    | FLOAT   | 결제 금액     | 12.3%  |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. 데이터 품질 점검
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+결측값:
+  - [컬럼]: [N]건 ([N]%) → 처리: [삭제/평균 대체/별도 분류]
+이상치:
+  - [컬럼]: [범위 외 값] → 처리:
+중복: [N]건 → 제거 여부:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. 기술 통계
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+수치형:
+  | 변수    | 평균   | 중앙값 | 표준편차 | 최소 | 최대   |
+  |---------|--------|--------|----------|------|--------|
+  | revenue | 42,300 | 29,000 | 38,200   | 0    | 500,000|
+
+범주형:
+  | 변수    | 카테고리 수 | 최빈값  | 빈도  |
+  |---------|-------------|---------|-------|
+  | channel | 5           | organic | 38.2% |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. 핵심 인사이트
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 인사이트 1: [제목]
+  발견: [구체적 패턴/사실]
+  근거: [수치 데이터]
+  가설: [왜 이런 결과인가]
+  → 권장 액션: [무엇을 해야 하는가]
+
+## 인사이트 2:
+  발견:
+  근거:
+  → 권장 액션:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. 다음 단계
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  - [ ] [추가 분석] — 담당: / 기한:
+  - [ ] [A/B 테스트 설계] — 담당: / 기한:
+  - [ ] [대시보드 구축] — 담당: / 기한:</pre></div>
+      </div>
+      <div class="tmpl-item" id="data-metrics">
+        <div class="tmpl-hd" onclick="tog('data-metrics')"><div class="tmpl-hl"><span class="tmpl-ic">📏</span><div><div class="tmpl-nm">지표 정의서 (Metrics Spec)</div><div class="tmpl-ds">팀 내 지표 해석 불일치를 방지하는 핵심 지표 계산식 문서</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>Metrics Spec · 지표 정의서</span><button class="cbtn" onclick="cp('data-metrics',this)">📋 복사</button></div>
+<pre class="tmpl-code"># 지표 정의서 (Metrics Specification)
+서비스명: [이름]  |  최종 수정: YYYY-MM-DD  |  담당자: [이름]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## DAU (Daily Active Users, 일별 활성 사용자)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+정의: 특정 일에 서비스를 사용한 순 사용자 수
+계산식: COUNT(DISTINCT user_id) WHERE date = '대상날짜'
+         AND event_type = 'session_start'
+데이터 소스: events 테이블
+집계 주기: 일별 (매일 오전 1시 갱신)
+제외 조건:
+  - 내부 직원 (email LIKE '%@company.com')
+  - 테스트 계정 (is_test = true)
+  - 봇 트래픽 (is_bot = true)
+관련 지표: MAU, WAU, Stickiness(DAU/MAU)
+목표값: [N]명 이상 (분기별 목표)
+
+---
+
+## 전환율 (Conversion Rate)
+정의: 특정 퍼널 단계에서 다음 단계로 이동한 사용자 비율
+계산식: (전환 사용자 수 / 진입 사용자 수) × 100
+  예: (결제 완료 / 결제 페이지 진입) × 100
+참고: 퍼널별로 별도 정의 필요
+
+---
+
+## Day-N 리텐션 (Retention)
+정의: 최초 가입 후 N일째 재방문한 사용자 비율
+계산식: (코호트 중 N일째 재방문 수 / 코호트 가입자 수) × 100
+측정: Day 1, Day 7, Day 14, Day 30
+목표값: Day1 ≥ 40% / Day7 ≥ 20% / Day30 ≥ 10%
+  (팀 상황과 서비스 성격에 맞게 조정)
+
+---
+
+## MRR (Monthly Recurring Revenue, 월 반복 수익)
+정의: 구독 기반 월간 반복 수익
+계산식: Σ(구독자 × 구독 금액)
+         + 업그레이드 MRR - 다운그레이드 MRR - 이탈 MRR
+집계 주기: 월별
+화폐 단위: KRW</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb"><div class="sl">Career Roadmap</div><div class="st">역량 성장 로드맵</div>
+    <div class="rstages">
+      <div class="rcard"><div class="rhead" style="background:#edfaf3"><div class="rnum" style="background:var(--data)">J</div><div><div class="rtitle">Junior Analyst</div><div class="rperiod">0 – 2년 차</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">분석 기초</div><ul class="skl"><li>SQL 쿼리 작성·데이터 추출</li><li>Python (Pandas, Matplotlib)</li><li>기초 통계·가설 검정 개념</li><li>Tableau / Looker Studio</li><li>비즈니스 맥락 이해</li></ul></div><div class="ms" style="background:#edfaf3;border-color:var(--data);color:var(--data)">🎯 단독 분석 보고서 작성·팀 발표</div></div></div>
+      <div class="rcard"><div class="rhead" style="background:#c8edd8"><div class="rnum" style="background:#14543a">M</div><div><div class="rtitle">Mid Analyst/Engineer</div><div class="rperiod">2 – 5년 차</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">엔지니어링 & 실험</div><ul class="skl"><li>Airflow/dbt 파이프라인 구축</li><li>BigQuery/Snowflake 운용</li><li>ML 모델링 기초 (scikit-learn)</li><li>A/B 테스트 설계·통계 검정</li><li>MLflow 실험 관리</li></ul></div><div class="ms" style="background:#c8edd8;border-color:#14543a;color:#14543a">🎯 비즈니스 의사결정 기여 분석 주도</div></div></div>
+      <div class="rcard"><div class="rhead" style="background:#b0e0c8"><div class="rnum" style="background:#0c3828">S</div><div><div class="rtitle">Senior / Staff</div><div class="rperiod">5년 차 이상</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">플랫폼 & 전략</div><ul class="skl"><li>데이터 플랫폼 아키텍처 설계</li><li>데이터 거버넌스·품질 체계</li><li>MLOps 구축·운영</li><li>전사 데이터 전략 수립</li><li>데이터 리터러시 교육</li></ul></div><div class="ms" style="background:#b0e0c8;border-color:#0c3828;color:#0c3828">🎯 전사 데이터 전략·조직 리드</div></div></div>
+    </div>
+  </div>
+
+  <div class="sb"><div class="sl">Tools</div><div class="st">직무별 필수 툴</div>
+    <div class="tgrid">
+      <div class="tcat"><div class="tcat-t">언어 / 노트북</div><div class="tpills"><span class="tp">Python</span><span class="tp">SQL</span><span class="tp">Jupyter</span></div></div>
+      <div class="tcat"><div class="tcat-t">데이터 웨어하우스</div><div class="tpills"><span class="tp">BigQuery</span><span class="tp">Snowflake</span><span class="tp">Redshift</span></div></div>
+      <div class="tcat"><div class="tcat-t">BI / 시각화</div><div class="tpills"><span class="tp">Tableau</span><span class="tp">Looker Studio</span><span class="tp">Metabase</span></div></div>
+      <div class="tcat"><div class="tcat-t">파이프라인</div><div class="tpills"><span class="tp">Airflow</span><span class="tp">dbt</span><span class="tp">Prefect</span></div></div>
+      <div class="tcat"><div class="tcat-t">ML 플랫폼</div><div class="tpills"><span class="tp">MLflow</span><span class="tp">W&B</span><span class="tp">SageMaker</span></div></div>
+      <div class="tcat"><div class="tcat-t">ML 라이브러리</div><div class="tpills"><span class="tp">scikit-learn</span><span class="tp">XGBoost</span><span class="tp">PyTorch</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TAB: 디자인
+══════════════════════════════════ -->
+<div id="t-design" class="panel">
+  <div class="ph" style="background:#fdf0f8;border-color:#e0b8d4">
+    <div class="ph-icon" style="background:var(--design);color:#fff">🎨</div>
+    <div>
+      <div class="ph-title" style="color:var(--design)">UI/UX 디자이너 (Product Designer 중심)</div>
+      <div class="ph-sub">Product Designer · UX Researcher · Interaction Designer</div>
+      <div class="ph-focus">단순히 예쁜 화면이 아닌, 문제 정의→리서치→설계→검증→개선의 전체 루프를 다룹니다.</div>
+      <div class="ph-tags"><span class="ptag" style="background:#f8e0f0;color:var(--design);border-color:#e0b8d4">UX Research</span><span class="ptag" style="background:#f8e0f0;color:var(--design);border-color:#e0b8d4">Design System</span><span class="ptag" style="background:#f8e0f0;color:var(--design);border-color:#e0b8d4">DesignOps</span></div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Core Deliverables</div><div class="st">핵심 산출물</div>
+    <div class="dgrid">
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">와이어프레임</span><span class="badge bm">필수</span></div><div class="dcard-desc">레이아웃·콘텐츠 구조를 선 단위로 표현. 기획 단계 빠른 정렬과 피드백 수집. 완성도보다 속도가 목적.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">프로토타입 (Figma)</span><span class="badge bm">필수</span></div><div class="dcard-desc">클릭 가능한 인터랙티브 흐름. 사용성 테스트 및 개발 전 검증. 핵심 시나리오 커버에 집중.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">디자인 시스템</span><span class="badge bm">필수</span></div><div class="dcard-desc">컬러 토큰·타이포그래피·컴포넌트 라이브러리·인터랙션 가이드라인. 일관성 유지의 핵심 자산.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">UX 리서치 보고서</span><span class="badge bm">필수</span></div><div class="dcard-desc">인터뷰·설문·사용성 테스트 결과. 디자인 결정의 근거 문서. 발견→원인→개선안까지 포함.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">디자인 스펙 시트</span><span class="badge bm">필수</span></div><div class="dcard-desc">개발팀 전달용 정확한 수치·색상·간격·폰트·반응형 기준. 설계와 구현 간 오차 최소화.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">IA 문서 <span class="abbr">(Information Architecture, 정보 구조)</span></span><span class="badge br">권장</span></div><div class="dcard-desc">사이트맵·네비게이션 구조·콘텐츠 계층 정의. 사용자 탐색성과 서비스 구조 설계 근거.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">인터랙션 명세</span><span class="badge br">권장</span></div><div class="dcard-desc">전환 효과·애니메이션 타이밍(easing, duration)·Lottie 파일. 모션 가이드라인 포함.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">디자인 QA 체크리스트</span><span class="badge br">권장</span></div><div class="dcard-desc">개발 완성 후 디자인 의도 반영 여부 점검. 간격·색상·폰트·반응형·빈 상태·에러 상태 포함.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">접근성 체크리스트 <span class="abbr">(WCAG 2.1)</span></span><span class="badge br">권장</span></div><div class="dcard-desc">색상 대비 비율(4.5:1 이상)·키보드 탐색·스크린리더 호환. WCAG(Web Content Accessibility Guidelines) 기준 점검.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">케이스 스터디 구조</span><span class="badge br">권장</span></div><div class="dcard-desc">포트폴리오용. 문제 정의 → 리서치 → 대안 탐색 → 검증 → 결과 → Before/After 비교 순서로 구성.</div></div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Key Documents</div><div class="st">핵심 문서</div>
+    <div class="tw"><table>
+      <thead><tr><th>문서명</th><th>용도</th><th>시점</th><th>우선순위</th></tr></thead>
+      <tbody>
+        <tr><td><div class="tn">페르소나 정의서</div><div class="td2">목표 사용자 특성·니즈·페인포인트 명세</div></td><td>디자인·기획 방향 공통 기준점</td><td><span class="badge bp">기획</span></td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">UX 리서치 보고서</div><div class="td2">인터뷰·설문·UT 결과 인사이트</div></td><td>디자인 결정 근거, 이해관계자 설득</td><td><span class="badge bp">기획</span></td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">디자인 시스템 문서</div><div class="td2">컴포넌트 사용법·토큰·가이드라인</div></td><td>팀 내 일관성 유지, 개발 전달</td><td><span class="badge bp">설계</span></td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">디자인 결정 로그</div><div class="td2">왜 이렇게 결정했는지 대안과 함께 기록</div></td><td>이해관계자 설득, 반복 논의 방지</td><td><span class="badge bp">수시</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">빈 상태/에러 상태 가이드</div><div class="td2">데이터 없음·에러·로딩 화면 정의</div></td><td>엣지 케이스 일관된 UX 유지</td><td><span class="badge bp">설계</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">경쟁사 UX 분석</div><div class="td2">벤치마크 기반 차별화 포인트 도출</div></td><td>디자인 방향 근거</td><td><span class="badge bp">기획</span></td><td><span class="badge bo">선택</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Templates</div><div class="st">문서 템플릿</div>
+    <div class="tmpl-list">
+      <div class="tmpl-item" id="design-ux">
+        <div class="tmpl-hd" onclick="tog('design-ux')"><div class="tmpl-hl"><span class="tmpl-ic">🔬</span><div><div class="tmpl-nm">UX 리서치 보고서</div><div class="tmpl-ds">사용자 인터뷰·사용성 테스트 결과를 정리하는 표준 보고서</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>UX Research Report</span><button class="cbtn" onclick="cp('design-ux',this)">📋 복사</button></div>
+<pre class="tmpl-code"># UX 리서치 보고서
+주제: [주제]  |  작성일: YYYY-MM-DD  |  작성자: [이름]
+방법: 사용자 인터뷰 / 설문 / 사용성 테스트 / 다이어리 스터디
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+0. 핵심 요약
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+주요 발견 — 그래서 무엇을 바꿔야 하는가:
+  1. [발견] → 디자인 제안: [구체적 개선안]
+  2. [발견] → 디자인 제안:
+  3. [발견] → 디자인 제안:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 리서치 개요
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+목적: [왜 이 리서치를 하는가]
+
+리서치 질문 (RQ):
+  RQ1: [사용자는 [상황]에서 어떤 어려움을 겪는가?]
+  RQ2: [현재 [기능]에서 이탈하는 이유는 무엇인가?]
+
+참여자: [N]명
+  모집 기준: [연령/직군/사용 경험 등]
+  방식: 대면 / 화상 / 설문  |  소요: 약 [N]분
+기간: YYYY-MM-DD ~ YYYY-MM-DD
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. 주요 발견
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 발견 1: [제목]
+심각도: Critical / Major / Minor
+빈도: [N]명 중 [N]명 경험 ([N]%)
+
+현상: [어디서, 어떤 행동을 보였는가]
+대표 발언: "[사용자 발언 직접 인용]"
+원인 분석: [왜 이 문제가 발생하는가]
+디자인 제안:
+  - [개선안 1]
+  - [개선안 2]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. 사용성 테스트 결과 (해당 시)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+| 태스크           | 성공률 | 평균 시간 | 오류 수 | 만족도(1-5) |
+|------------------|--------|-----------|---------|-------------|
+| 회원가입 완료    | 90%    | 2분 30초  | 0.3건   | 4.1         |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. 우선순위 매트릭스
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+| 문제          | 영향도 | 빈도 | 구현 난이도 | 우선순위 |
+|---------------|--------|------|-------------|----------|
+|               | 높음   | 높음 | 낮음        | P0       |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. 다음 단계
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  - [ ] P0 프로토타입 수정 — 기한: YYYY-MM-DD
+  - [ ] 수정 후 2차 UT 진행 — 기한:</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb"><div class="sl">Career Roadmap</div><div class="st">역량 성장 로드맵</div>
+    <div class="rstages">
+      <div class="rcard"><div class="rhead" style="background:#fdf0f8"><div class="rnum" style="background:var(--design)">J</div><div><div class="rtitle">Junior Designer</div><div class="rperiod">0 – 2년 차</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">툴 & 기초</div><ul class="skl"><li>Figma 숙달 (Auto Layout, 컴포넌트)</li><li>와이어프레임·UI 컴포넌트 제작</li><li>기초 UX 원칙 (힉스의 법칙, 게슈탈트)</li><li>개발팀 핸드오프 경험</li></ul></div><div class="ms" style="background:#fdf0f8;border-color:var(--design);color:var(--design)">🎯 페이지 디자인→개발 완성 경험</div></div></div>
+      <div class="rcard"><div class="rhead" style="background:#f0d0e8"><div class="rnum" style="background:#5e1f46">M</div><div><div class="rtitle">Mid Designer</div><div class="rperiod">2 – 5년 차</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">리서치 & 시스템</div><ul class="skl"><li>UX 리서치 설계·진행·분석</li><li>디자인 시스템 구축·운영</li><li>사용성 테스트 설계·반복 개선</li><li>데이터 기반 디자인 결정</li></ul></div><div class="ms" style="background:#f0d0e8;border-color:#5e1f46;color:#5e1f46">🎯 디자인 시스템 단독 구축 경험</div></div></div>
+      <div class="rcard"><div class="rhead" style="background:#e8b8d8"><div class="rnum" style="background:#3c1030">S</div><div><div class="rtitle">Senior / Lead</div><div class="rperiod">5년 차 이상</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">전략 & 리더십</div><ul class="skl"><li>제품 전략에 디자인 관점 기여</li><li>DesignOps 체계 구축</li><li>디자인 조직 리드·채용</li><li>브랜드 아이덴티티 방향 수립</li></ul></div><div class="ms" style="background:#e8b8d8;border-color:#3c1030;color:#3c1030">🎯 전사 디자인 방향성 오너십</div></div></div>
+    </div>
+  </div>
+  <div class="sb"><div class="sl">Tools</div><div class="st">필수 툴</div>
+    <div class="tgrid">
+      <div class="tcat"><div class="tcat-t">디자인/프로토타입</div><div class="tpills"><span class="tp">Figma</span><span class="tp">Framer</span><span class="tp">Adobe XD</span></div></div>
+      <div class="tcat"><div class="tcat-t">그래픽/모션</div><div class="tpills"><span class="tp">Illustrator</span><span class="tp">After Effects</span><span class="tp">Rive</span></div></div>
+      <div class="tcat"><div class="tcat-t">UX 리서치</div><div class="tpills"><span class="tp">Maze</span><span class="tp">Hotjar</span><span class="tp">Dovetail</span></div></div>
+      <div class="tcat"><div class="tcat-t">개발 협업</div><div class="tpills"><span class="tp">Zeplin</span><span class="tp">Storybook</span><span class="tp">Figma Dev Mode</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TAB: 마케팅
+══════════════════════════════════ -->
+<div id="t-mkt" class="panel">
+  <div class="ph" style="background:#f3f0ff;border-color:#c8b8f0">
+    <div class="ph-icon" style="background:var(--mkt);color:#fff">📣</div>
+    <div>
+      <div class="ph-title" style="color:var(--mkt)">마케터 — 퍼포먼스 / 콘텐츠 / 브랜드 / CRM</div>
+      <div class="ph-sub">Performance · Content · Brand · Growth · CRM</div>
+      <div class="ph-focus">퍼포먼스 마케팅 중심으로 구성하되, 콘텐츠/브랜드/CRM 영역도 함께 다룹니다.</div>
+      <div class="ph-tags"><span class="ptag" style="background:#ede8ff;color:var(--mkt);border-color:#c8b8f0">Performance</span><span class="ptag" style="background:#ede8ff;color:var(--mkt);border-color:#c8b8f0">Content</span><span class="ptag" style="background:#ede8ff;color:var(--mkt);border-color:#c8b8f0">Brand</span><span class="ptag" style="background:#ede8ff;color:var(--mkt);border-color:#c8b8f0">CRM</span></div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Core Deliverables</div><div class="st">핵심 산출물 — 영역별 구분</div>
+
+    <div style="margin-bottom:20px">
+      <div class="data-block">
+        <div class="data-block-head" style="background:#f3f0ff"><div class="data-block-icon" style="background:var(--mkt);color:#fff">퍼포</div><div><div class="tn">퍼포먼스 마케팅 산출물</div></div></div>
+        <div class="data-block-body">
+          <div class="dgrid" style="margin-top:4px">
+            <div class="dcard"><div class="dcard-top"><span class="dcard-name">마케팅 전략서</span><span class="badge bm">필수</span></div><div class="dcard-desc">ICP(이상적 고객 프로파일)·채널 전략·핵심 메시지·예산 배분·성공 지표(ROAS·CAC·LTV) 포함.</div></div>
+            <div class="dcard"><div class="dcard-top"><span class="dcard-name">캠페인 결과 보고서</span><span class="badge bm">필수</span></div><div class="dcard-desc">KPI 달성률·CPA·ROAS·CAC·채널별 성과·크리에이티브 효율·다음 액션 포함.</div></div>
+            <div class="dcard"><div class="dcard-top"><span class="dcard-name">퍼널 분석 보고서</span><span class="badge bm">필수</span></div><div class="dcard-desc">인지→유입→회원가입→전환→리텐션 단계별 전환율. 병목 구간 식별과 개선 우선순위.</div></div>
+            <div class="dcard"><div class="dcard-top"><span class="dcard-name">랜딩 페이지</span><span class="badge br">권장</span></div><div class="dcard-desc">캠페인 특화 전환 페이지. CTA 명확화, 히트맵·스크롤 분석 연동. CRO(전환율 최적화) 실험 병행.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <div class="data-block">
+        <div class="data-block-head" style="background:#ede8ff"><div class="data-block-icon" style="background:#3d2070;color:#fff">콘텐</div><div><div class="tn">콘텐츠 / 브랜드 산출물</div></div></div>
+        <div class="data-block-body">
+          <div class="dgrid" style="margin-top:4px">
+            <div class="dcard"><div class="dcard-top"><span class="dcard-name">콘텐츠 캘린더</span><span class="badge bm">필수</span></div><div class="dcard-desc">채널별 발행 일정·주제·포맷·담당자. 일관된 브랜드 메시지 유지. 월 단위 계획 후 주 단위 실행.</div></div>
+            <div class="dcard"><div class="dcard-top"><span class="dcard-name">브랜드 가이드라인</span><span class="badge br">권장</span></div><div class="dcard-desc">톤앤매너·키 메시지·비주얼 아이덴티티·금지 표현 정의. 외부 작가·에이전시 작업 기준.</div></div>
+            <div class="dcard"><div class="dcard-top"><span class="dcard-name">메시지 맵</span><span class="badge br">권장</span></div><div class="dcard-desc">타겟 세그먼트별 핵심 메시지·서브 메시지·증거 자료 구조화. 채널별 카피 일관성 유지 기준.</div></div>
+            <div class="dcard"><div class="dcard-top"><span class="dcard-name">카피 실험 로그</span><span class="badge br">권장</span></div><div class="dcard-desc">채널별 A/B 테스트 카피 변형·CTR·CVR 비교 이력. 누적 실험 데이터로 최적 메시지 발굴.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="data-block">
+        <div class="data-block-head" style="background:#e8e4f8"><div class="data-block-icon" style="background:#2d1d6e;color:#fff">CRM</div><div><div class="tn">CRM / 고객 여정 산출물</div></div></div>
+        <div class="data-block-body">
+          <div class="dgrid" style="margin-top:4px">
+            <div class="dcard"><div class="dcard-top"><span class="dcard-name">고객 여정 지도 <span class="abbr">(Customer Journey Map)</span></span><span class="badge br">권장</span></div><div class="dcard-desc">인지→관심→구매→재구매 단계별 터치포인트·감정·페인포인트 시각화. 오프라인 포함 전체 경험 설계 기준.</div></div>
+            <div class="dcard"><div class="dcard-top"><span class="dcard-name">CRM 시나리오 맵</span><span class="badge br">권장</span></div><div class="dcard-desc">구독 후 온보딩·이탈 방지·재활성화 자동화 플로우 설계. 트리거·딜레이·메시지 내용 명세.</div></div>
+            <div class="dcard"><div class="dcard-top"><span class="dcard-name">고객 페르소나</span><span class="badge bm">필수</span></div><div class="dcard-desc">타겟 세그먼트별 특성·행동 패턴·페인포인트·구매 동기 정의. 크리에이티브·메시지 방향 기준.</div></div>
+            <div class="dcard"><div class="dcard-top"><span class="dcard-name">경쟁사 모니터링 보고서</span><span class="badge bo">선택</span></div><div class="dcard-desc">경쟁사 광고·콘텐츠·프로모션 분석. 시장 동향 파악과 차별화 전략 수립 근거. 월 1회 권장.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Templates</div><div class="st">문서 템플릿</div>
+    <div class="tmpl-list">
+      <div class="tmpl-item" id="mkt-campaign">
+        <div class="tmpl-hd" onclick="tog('mkt-campaign')"><div class="tmpl-hl"><span class="tmpl-ic">📊</span><div><div class="tmpl-nm">캠페인 결과 보고서</div><div class="tmpl-ds">광고 캠페인 성과를 채널·소재별로 분석하고 다음 액션을 도출하는 보고서</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>Campaign Result Report</span><button class="cbtn" onclick="cp('mkt-campaign',this)">📋 복사</button></div>
+<pre class="tmpl-code"># 캠페인 결과 보고서
+캠페인명: [이름]  |  기간: YYYY-MM-DD ~ YYYY-MM-DD
+총 예산: [N]원  |  작성일: YYYY-MM-DD  |  작성자: [이름]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+0. 요약
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+목표 달성: ✅ 달성 / ⚠️ 부분 달성 / ❌ 미달성
+총 전환: [N]건 (목표 [N]건, 달성률 [N]%)
+총 매출 기여: [N]원  |  ROAS: [N]%
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 캠페인 개요
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+목표: 인지도 / 전환 / 리텐션 / 재구매
+타겟: [연령/성별/관심사/지역]
+핵심 메시지: [한 줄 카피]
+랜딩: [URL]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. 채널별 성과
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[지표 설명]
+  CAC = 고객 획득 비용 | ROAS = 광고 지출 대비 매출
+
+| 채널     | 예산   | 노출   | 클릭  | CTR  | 전환 | CAC      | ROAS |
+|----------|--------|--------|-------|------|------|----------|------|
+| Google   |        |        |       | 2.1% |      | [N],000원 | 380% |
+| Meta     |        |        |       | 1.8% |      |          |      |
+| 카카오   |        |        |       | 3.2% |      |          |      |
+| 합계     |        |        |       |      |      |          |      |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. 소재별 성과 (상위 3개)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+| ID    | 유형 | CTR  | CVR  | 특징          |
+|-------|------|------|------|---------------|
+| AD-01 | 이미지 | 3.2% | 4.1% | 할인 강조     |
+| AD-02 | 영상 | 2.8% | 5.3% | UGC 후기 15초 |
+
+베스트: AD-02 (CVR 최고) → 다음 캠페인 확장
+최하: AD-03 → 중단 권장, 이유: [분석]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. 핵심 인사이트
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+잘된 점:
+  - [근거 수치와 함께]
+개선점:
+  - [문제 상황]: [N]% 미달, 원인: [분석]
+  - 개선 방향:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. 다음 캠페인 권고
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  - [ ] 예산: 카카오 비중 [N]% 증가
+  - [ ] 소재: UGC 형식 추가 제작 [N]개
+  - [ ] 타겟: 25~34세 여성 세그먼트 테스트
+  - [ ] 실험: 랜딩 페이지 CTA 문구 A/B 테스트</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb"><div class="sl">Career Roadmap</div><div class="st">역량 성장 로드맵</div>
+    <div class="rstages">
+      <div class="rcard"><div class="rhead" style="background:#f3f0ff"><div class="rnum" style="background:var(--mkt)">J</div><div><div class="rtitle">Junior Marketer</div><div class="rperiod">0 – 2년 차</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">채널 운영</div><ul class="skl"><li>SNS 채널 운영·광고 집행</li><li>GA4(구글 애널리틱스4) 기반 분석</li><li>콘텐츠 기획·카피라이팅</li><li>이메일 뉴스레터 발행</li></ul></div><div class="ms" style="background:#f3f0ff;border-color:var(--mkt);color:var(--mkt)">🎯 소규모 캠페인 단독 집행</div></div></div>
+      <div class="rcard"><div class="rhead" style="background:#e0d8f8"><div class="rnum" style="background:#362566">M</div><div><div class="rtitle">Mid Marketer</div><div class="rperiod">2 – 5년 차</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">퍼포먼스 & 데이터</div><ul class="skl"><li>퍼널 최적화·CRO(전환율 최적화)</li><li>SQL 기반 코호트 분석</li><li>HubSpot/Braze CRM 자동화</li><li>채널 하나 오너십·KPI 달성</li></ul></div><div class="ms" style="background:#e0d8f8;border-color:#362566;color:#362566">🎯 채널 KPI 독립 달성 경험</div></div></div>
+      <div class="rcard"><div class="rhead" style="background:#d4c8f4"><div class="rnum" style="background:#20154a">S</div><div><div class="rtitle">Senior / CMO</div><div class="rperiod">5년 차 이상</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">전략 & 리더십</div><ul class="skl"><li>GTM(Go-to-Market) 전략 수립</li><li>브랜드 포지셔닝 결정</li><li>전사 마케팅 예산 관리</li><li>마케팅 조직 리드·팀 빌딩</li></ul></div><div class="ms" style="background:#d4c8f4;border-color:#20154a;color:#20154a">🎯 신규 시장 진출 전략 주도</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TAB: 인프라
+══════════════════════════════════ -->
+<div id="t-ops" class="panel">
+  <div class="ph" style="background:#edfafd;border-color:#9dd4de">
+    <div class="ph-icon" style="background:var(--ops);color:#fff">🏗️</div>
+    <div>
+      <div class="ph-title" style="color:var(--ops)">인프라 / DevOps / SRE</div>
+      <div class="ph-sub">Cloud Engineer · SRE · Platform Engineer · Security Engineer</div>
+      <div class="ph-focus">단순 배포 자동화를 넘어, 시스템 신뢰성과 관찰가능성(Observability)까지 다룹니다.</div>
+      <div class="ph-tags"><span class="ptag" style="background:#d8f4f8;color:var(--ops);border-color:#9dd4de">Cloud</span><span class="ptag" style="background:#d8f4f8;color:var(--ops);border-color:#9dd4de">IaC</span><span class="ptag" style="background:#d8f4f8;color:var(--ops);border-color:#9dd4de">SRE</span><span class="ptag" style="background:#d8f4f8;color:var(--ops);border-color:#9dd4de">Observability</span><span class="ptag" style="background:#d8f4f8;color:var(--ops);border-color:#9dd4de">Security</span></div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Core Deliverables</div><div class="st">핵심 산출물</div>
+    <div class="dgrid">
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">인프라 구성도</span><span class="badge bm">필수</span></div><div class="dcard-desc">네트워크 토폴로지·서버·스토리지·서비스 연결 구조 시각화. 신규 팀원 온보딩 및 장애 분석 기준 문서.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">IaC 코드 <span class="abbr">(Infrastructure as Code)</span></span><span class="badge bm">필수</span></div><div class="dcard-desc">Terraform으로 인프라를 코드로 선언. 재현 가능한 환경·버전 관리·드리프트 방지.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">SLA/SLO 문서 <span class="abbr">(서비스 수준 협약/목표)</span></span><span class="badge bm">필수</span></div><div class="dcard-desc">가용성 목표(99.9%)·응답 시간·에러 버짓 정의. SLI(서비스 수준 지표) 기반 운영의 기초.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">장애 대응 Runbook</span><span class="badge bm">필수</span></div><div class="dcard-desc">장애 유형별 감지→대응→복구→보고 절차. 명확한 책임자·연락망·에스컬레이션 기준.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">장애 사후 보고서 <span class="abbr">(Post-mortem / RCA)</span></span><span class="badge bm">필수</span></div><div class="dcard-desc">장애 타임라인·근본 원인 분석(RCA: Root Cause Analysis)·재발 방지 액션. 비난 없는(Blameless) 문화 기반.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">관찰가능성 대시보드 <span class="abbr">(Observability)</span></span><span class="badge bm">필수</span></div><div class="dcard-desc">로그(Log)·메트릭(Metric)·트레이스(Trace) 3요소를 통합 시각화. 알림 피로도 관리 포함.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">보안 점검 체크리스트</span><span class="badge br">권장</span></div><div class="dcard-desc">IAM(Identity Access Management) 권한 감사·시크릿 관리·취약점 스캔·컴플라이언스(SOC2, ISO27001) 점검.</div></div>
+      <div class="dcard"><div class="dcard-top"><span class="dcard-name">DR 계획서 <span class="abbr">(Disaster Recovery, 재해 복구)</span></span><span class="badge br">권장</span></div><div class="dcard-desc">RTO(복구 목표 시간)·RPO(복구 목표 시점) 기준·백업·복구 시나리오 정의. 비즈니스 연속성 보장.</div></div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Key Documents</div><div class="st">핵심 문서</div>
+    <div class="tw"><table>
+      <thead><tr><th>문서명</th><th>용도</th><th>시점</th><th>우선순위</th></tr></thead>
+      <tbody>
+        <tr><td><div class="tn">인프라 구성도</div></td><td>구조 파악, 장애 분석 기준</td><td><span class="badge bp">설계</span></td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">변경 관리 로그</div><div class="td2">인프라 변경 이력·롤백 기준·승인자</div></td><td>변경 추적, 장애 원인 파악</td><td><span class="badge bp">변경 시</span></td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">비밀키 관리 정책 <span class="abbr">(Secret Management)</span></div><div class="td2">환경변수·API 키·인증서 관리 기준</div></td><td>시크릿 노출 사고 방지</td><td><span class="badge bp">착수</span></td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">IAM 권한 정책</div><div class="td2">최소 권한 원칙 기반 접근 제어 정의</div></td><td>권한 감사, 보안 사고 예방</td><td><span class="badge bp">착수</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">용량 계획서</div><div class="td2">트래픽 예측 기반 리소스 확장 계획</div></td><td>비용 최적화, 장애 예방</td><td><span class="badge bp">분기</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">감사 로그 정책 <span class="abbr">(Audit Log)</span></div><div class="td2">누가 언제 무엇을 했는지 기록 기준</div></td><td>보안 감사, 컴플라이언스</td><td><span class="badge bp">착수</span></td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">비용 최적화 보고서 <span class="abbr">(FinOps)</span></div><div class="td2">클라우드 리소스 사용 효율 분석</div></td><td>불필요 리소스 제거, 예산 관리</td><td><span class="badge bp">분기</span></td><td><span class="badge bo">선택</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Templates</div><div class="st">문서 템플릿</div>
+    <div class="tmpl-list">
+      <div class="tmpl-item" id="ops-postmortem">
+        <div class="tmpl-hd" onclick="tog('ops-postmortem')"><div class="tmpl-hl"><span class="tmpl-ic">🚨</span><div><div class="tmpl-nm">장애 사후 보고서 (Post-mortem)</div><div class="tmpl-ds">장애 원인 분석(RCA)과 재발 방지를 위한 비난 없는 사후 검토 문서</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>Post-mortem · Blameless Incident Review</span><button class="cbtn" onclick="cp('ops-postmortem',this)">📋 복사</button></div>
+<pre class="tmpl-code"># 장애 사후 보고서 (Post-mortem)
+# [이 문서는 책임 추궁이 아닌 시스템 개선을 목적으로 합니다]
+
+인시던트 ID: INC-YYYYMMDD-001
+심각도: P0 (전체 중단) / P1 (주요 기능) / P2 (부분)
+상태: 해결 완료  |  작성일: YYYY-MM-DD  |  작성자: [이름]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+0. 요약
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+영향: [서비스], 사용자 [N]명 영향
+시작: YYYY-MM-DD HH:MM  |  종료: HH:MM
+총 다운타임: [N]시간 [N]분
+MTTD(감지까지 시간): [N]분
+MTTR(복구까지 시간): [N]분
+근본 원인 한 줄: [간결하게]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 타임라인
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HH:MM  장애 최초 발생
+HH:MM  모니터링 알림 발송
+HH:MM  담당자 인지 및 대응 시작
+HH:MM  원인 식별: [원인]
+HH:MM  임시 조치 (롤백/트래픽 차단 등)
+HH:MM  서비스 정상화 확인
+HH:MM  사후 모니터링 완료
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. 근본 원인 분석 (5 Whys)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+왜 1: 서비스가 중단됐는가?         → [현상]
+왜 2: 왜 [현상]이 발생했는가?      → [원인]
+왜 3: 왜 [원인]이 발생했는가?      → [더 깊은 원인]
+왜 4: 왜 [그 원인]이 방지 못 됐는가? → [구조적 문제]
+왜 5: 왜 구조적 문제가 있었는가?   → [근본 원인]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. 재발 방지 액션 아이템
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+즉시 (24시간):
+  - [ ] [조치 1] — 담당: [이름] / 기한: YYYY-MM-DD
+
+단기 (1주일):
+  - [ ] [조치 2] — 담당: / 기한:
+
+장기 (1개월):
+  - [ ] [구조적 개선] — 담당: / 기한:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. 잘된 점 / 개선할 점
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+잘된 점:
+  - [빠른 감지, 팀 협업 등 긍정적 요소]
+개선할 점:
+  - [프로세스, 모니터링, 커뮤니케이션 개선점]</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb"><div class="sl">Career Roadmap</div><div class="st">역량 성장 로드맵</div>
+    <div class="rstages">
+      <div class="rcard"><div class="rhead" style="background:#edfafd"><div class="rnum" style="background:var(--ops)">J</div><div><div class="rtitle">Junior DevOps</div><div class="rperiod">0 – 2년 차</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">기초</div><ul class="skl"><li>Linux·셸 스크립팅</li><li>네트워크 기초 (TCP/IP, DNS)</li><li>AWS/GCP 기본 서비스</li><li>Docker 빌드·운용</li><li>기초 CI/CD 설정</li></ul></div><div class="ms" style="background:#edfafd;border-color:var(--ops);color:var(--ops)">🎯 클라우드 단독 서비스 배포</div></div></div>
+      <div class="rcard"><div class="rhead" style="background:#c0e8f0"><div class="rnum" style="background:#144d58">M</div><div><div class="rtitle">Mid SRE</div><div class="rperiod">2 – 5년 차</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">오케스트레이션 & 관찰</div><ul class="skl"><li>Kubernetes 클러스터 구축</li><li>Terraform IaC 작성</li><li>Prometheus + Grafana 구축</li><li>로그/메트릭/트레이스 설계</li><li>알림 피로도 관리</li></ul></div><div class="ms" style="background:#c0e8f0;border-color:#144d58;color:#144d58">🎯 프로덕션 CI/CD 파이프라인 단독 구축</div></div></div>
+      <div class="rcard"><div class="rhead" style="background:#a0d8e4"><div class="rnum" style="background:#0a3038">S</div><div><div class="rtitle">Senior / Platform</div><div class="rperiod">5년 차 이상</div></div></div><div class="rbody"><div class="skg"><div class="skg-t">플랫폼 & SRE</div><ul class="skl"><li>멀티 클라우드 아키텍처</li><li>SRE 실천 (에러버짓 관리)</li><li>내부 개발자 플랫폼(IDP) 구축</li><li>FinOps·비용 최적화</li><li>보안 아키텍처 설계</li></ul></div><div class="ms" style="background:#a0d8e4;border-color:#0a3038;color:#0a3038">🎯 전사 인프라 표준화 리드</div></div></div>
+    </div>
+  </div>
+  <div class="sb"><div class="sl">Tools</div><div class="st">필수 툴</div>
+    <div class="tgrid">
+      <div class="tcat"><div class="tcat-t">클라우드</div><div class="tpills"><span class="tp">AWS</span><span class="tp">GCP</span><span class="tp">Azure</span></div></div>
+      <div class="tcat"><div class="tcat-t">컨테이너</div><div class="tpills"><span class="tp">Docker</span><span class="tp">Kubernetes</span><span class="tp">Helm</span></div></div>
+      <div class="tcat"><div class="tcat-t">IaC</div><div class="tpills"><span class="tp">Terraform</span><span class="tp">Ansible</span><span class="tp">Pulumi</span></div></div>
+      <div class="tcat"><div class="tcat-t">관찰가능성</div><div class="tpills"><span class="tp">Prometheus</span><span class="tp">Grafana</span><span class="tp">Jaeger</span></div></div>
+      <div class="tcat"><div class="tcat-t">보안</div><div class="tpills"><span class="tp">Vault</span><span class="tp">Trivy</span><span class="tp">OPA</span></div></div>
+      <div class="tcat"><div class="tcat-t">로깅</div><div class="tpills"><span class="tp">ELK Stack</span><span class="tp">Loki</span><span class="tp">CloudWatch</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TAB: 1인 개발자
+══════════════════════════════════ -->
+<div id="t-solo" class="panel">
+  <div class="ph" style="background:#fff8f0;border-color:#f0c090">
+    <div class="ph-icon" style="background:var(--solo);color:#fff">🧑‍💻</div>
+    <div>
+      <div class="ph-title" style="color:var(--solo)">1인 개발자 완전 로드맵</div>
+      <div class="ph-sub">기획 → 디자인 → 개발 → 배포 → 마케팅 → 운영 → 유지보수 전 사이클</div>
+      <div class="ph-focus">혼자서 전 직무를 담당합니다. 완벽한 설계보다 빠른 검증이 우선. 문서는 최소한으로, 반복 주기는 짧게.</div>
+    </div>
+  </div>
+
+  <div class="callout" style="background:#fff8f0;border-color:var(--solo)">
+    <span class="callout-icon">⚡</span>
+    <div><strong>1인 개발자의 핵심 원칙</strong>각 단계에는 <strong>다음 단계로 넘어가는 완료 조건</strong>이 있습니다. 일정보다 조건 충족을 우선하세요. 조건 없이 넘어가면 뒤에서 반드시 다시 돌아옵니다.</div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Full Cycle</div><div class="st">전체 개발 사이클 로드맵</div>
+    <div class="stl">
+
+      <div class="sphase"><div class="sdot" style="background:var(--solo)">1</div>
+        <div class="scard">
+          <div class="scard-h"><div><div class="spname">🔍 아이디어 검증 & 기획</div><div class="spperiod">Week 1–2</div></div><span class="sdur">1–2주</span></div>
+          <div class="scard-b">
+            <div class="scols">
+              <div><div class="scol-t">핵심 작업</div><ul class="stasks"><li>해결하려는 문제 한 문장으로 정의</li><li>경쟁 서비스 5개 직접 사용 후 차별점 분석</li><li>타겟 유저 5~10명 인터뷰 또는 설문</li><li>MVP 기능 범위 결정 (최대 3개 핵심 기능)</li><li>수익 모델 초안 결정</li><li>기술 스택 방향 결정</li></ul></div>
+              <div><div class="scol-t">수익 모델 선택지</div><ul class="stasks"><li>SaaS 구독형 (월/연 정기 결제)</li><li>콘텐츠·리포트 판매형</li><li>디지털 템플릿 판매형</li><li>B2B 리드 수집 + 전환형</li><li>프리미엄 기능 잠금해제형 (Freemium)</li><li>광고 수익형 (초기엔 비효율)</li></ul></div>
+            </div>
+            <div class="sdels"><span class="stag">린 캔버스</span><span class="stag">MVP 기능 목록</span><span class="stag">경쟁사 분석표</span></div>
+            <div class="sgate"><div class="sgate-t">▶ 다음 단계 이동 조건</div><ul><li>인터뷰/설문 최소 5명 완료</li><li>MVP 기능 3개 이하로 확정</li><li>"돈 낼 의향" 신호 최소 1~2개 확인</li></ul></div>
+            <div class="stip"><strong>팁:</strong> "이 문제 때문에 돈 낼 의향 있어요?" 이 질문 하나로 검증하세요. Yes가 나오지 않으면 기능을 바꾸거나 타겟을 바꿔야 합니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sphase"><div class="sdot" style="background:#9a4508">2</div>
+        <div class="scard">
+          <div class="scard-h"><div><div class="spname">🎨 UI/UX 설계</div><div class="spperiod">Week 2–3</div></div><span class="sdur">1주</span></div>
+          <div class="scard-b">
+            <div class="scols">
+              <div><div class="scol-t">핵심 작업</div><ul class="stasks"><li>화면 흐름도 (User Flow) 작성</li><li>핵심 화면 와이어프레임 5~7개</li><li>컬러/폰트/버튼 기초 디자인 시스템</li><li>반응형 기준 결정</li><li>프로토타입 제작 후 지인 2명 테스트</li></ul></div>
+              <div><div class="scol-t">추천 툴</div><ul class="stasks"><li>Figma (무료 플랜으로 충분)</li><li>shadcn/ui (컴포넌트 복붙, 개발 속도 3배)</li><li>v0.dev (AI UI 생성)</li><li>Coolors (색상 팔레트 무료)</li></ul></div>
+            </div>
+            <div class="sgate"><div class="sgate-t">▶ 다음 단계 이동 조건</div><ul><li>핵심 플로우 프로토타입 완성</li><li>지인 2명 이상 테스트 후 치명적 UX 문제 없음</li></ul></div>
+            <div class="stip"><strong>팁:</strong> 처음부터 디자인 시스템 직접 만들지 마세요. shadcn/ui, Ant Design 같은 기존 라이브러리를 쓰면 개발 속도가 3배 빨라집니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sphase"><div class="sdot" style="background:#7a3808">3</div>
+        <div class="scard">
+          <div class="scard-h"><div><div class="spname">🏗️ 아키텍처 & 기술 설계</div><div class="spperiod">Week 3</div></div><span class="sdur">3–5일</span></div>
+          <div class="scard-b">
+            <div class="scols">
+              <div><div class="scol-t">핵심 결정사항</div><ul class="stasks"><li>기술 스택 확정 (변경 비용 가장 큰 결정)</li><li>DB 스키마 설계 (ERD)</li><li>인증 방식 결정 (JWT/OAuth/Passkey)</li><li>호스팅 플랫폼 결정 (비용 고려)</li><li>모노레포 vs 분리 레포 결정</li></ul></div>
+              <div><div class="scol-t">1인 추천 스택</div><ul class="stasks"><li>Next.js 15 (풀스택 가능)</li><li>Supabase (DB + Auth + Storage 통합)</li><li>Vercel (배포, 무료 시작)</li><li>Toss Payments / Stripe (결제)</li><li>Resend (이메일 발송)</li></ul></div>
+            </div>
+            <div class="sgate"><div class="sgate-t">▶ 다음 단계 이동 조건</div><ul><li>ERD 초안 완성</li><li>기술 스택 최종 결정 (문서화)</li><li>로컬에서 Hello World 이상 동작 확인</li></ul></div>
+            <div class="stip"><strong>팁:</strong> Supabase 하나로 DB + Auth + Storage + Realtime을 처리. 초기 인프라 비용과 구축 시간을 크게 줄일 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sphase"><div class="sdot" style="background:#5a2c06">4</div>
+        <div class="scard">
+          <div class="scard-h"><div><div class="spname">💻 MVP 개발</div><div class="spperiod">Week 4–8</div></div><span class="sdur">4–5주</span></div>
+          <div class="scard-b">
+            <div class="scols">
+              <div><div class="scol-t">개발 우선순위 원칙</div><ul class="stasks"><li>핵심 가치 제공 기능 먼저 (90% 완성도)</li><li>회원가입/로그인 (필수 인프라)</li><li>핵심 기능 1개 완성 후 베타 검증</li><li>결제/수익화 연동</li><li>나머지 기능 순차 개발</li><li>에러 처리 및 로딩 상태 꼭 구현</li></ul></div>
+              <div><div class="scol-t">생산성 도구</div><ul class="stasks"><li>Cursor / GitHub Copilot (AI 코딩)</li><li>Prisma / Drizzle (ORM)</li><li>Zod (타입 안전 검증)</li><li>Tanstack Query (서버 상태)</li><li>next-auth / Clerk (인증 간소화)</li></ul></div>
+            </div>
+            <div class="sdels"><span class="stag">소스코드</span><span class="stag">README</span><span class="stag">API 명세</span><span class="stag">ERD</span></div>
+            <div class="sgate"><div class="sgate-t">▶ 다음 단계 이동 조건</div><ul><li>핵심 기능 3개 이상 동작</li><li>회원가입→핵심 기능→결제 플로우 완성</li><li>베타 유저 3명 이상 사용 가능 상태</li></ul></div>
+            <div class="stip"><strong>팁:</strong> 완벽한 코드보다 동작하는 코드가 먼저입니다. 기술 부채는 사용자가 생기고 나서 갚아도 됩니다. 1일 1커밋 습관을 유지하세요.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sphase"><div class="sdot" style="background:#3c1e04">5</div>
+        <div class="scard">
+          <div class="scard-h"><div><div class="spname">🧪 테스트 & QA</div><div class="spperiod">Week 8–9</div></div><span class="sdur">1주</span></div>
+          <div class="scard-b">
+            <div class="scols">
+              <div><div class="scol-t">1인 QA 핵심 체크리스트</div><ul class="stasks"><li>회원가입→핵심기능→결제 전체 플로우</li><li>모바일/태블릿/데스크톱 반응형</li><li>Chrome/Safari/Firefox 브라우저</li><li>에러 케이스 (네트워크 오류, 잘못된 입력)</li><li>베타 유저 5~10명 초대 피드백</li></ul></div>
+              <div><div class="scol-t">자동화 우선순위</div><ul class="stasks"><li>E2E: Playwright로 핵심 플로우만</li><li>단위 테스트: 비즈니스 로직 중심</li><li>CI: GitHub Actions push 시 자동 실행</li><li>Lighthouse 성능/접근성 스코어</li></ul></div>
+            </div>
+            <div class="sgate"><div class="sgate-t">▶ 다음 단계 이동 조건</div><ul><li>핵심 플로우 수동 테스트 통과</li><li>결제 플로우 실제 결제 테스트 완료</li><li>베타 유저 5명 이상 피드백 수집</li></ul></div>
+            <div class="stip"><strong>팁:</strong> 테스트 100% 커버리지는 사치입니다. 결제·인증·핵심 기능 3개에 집중하세요.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sphase"><div class="sdot" style="background:#201002">6</div>
+        <div class="scard">
+          <div class="scard-h"><div><div class="spname">🚀 배포 & 인프라</div><div class="spperiod">Week 9–10</div></div><span class="sdur">3–5일</span></div>
+          <div class="scard-b">
+            <div class="scols">
+              <div><div class="scol-t">배포 체크리스트</div><ul class="stasks"><li>환경 변수 분리 (.env.local / .env.prod)</li><li>도메인 연결 및 HTTPS 설정</li><li>GitHub Actions CI/CD 파이프라인</li><li>Sentry 에러 모니터링 연동</li><li>DB 자동 백업 설정</li><li>UptimeRobot 모니터링 (무료)</li></ul></div>
+              <div><div class="scol-t">1인 추천 인프라 (초기 비용 최소)</div><ul class="stasks"><li>Vercel: Next.js 배포 (무료)</li><li>Supabase: DB + Auth (무료)</li><li>Cloudflare: DNS + CDN (무료)</li><li>Sentry: 에러 (5k/월 무료)</li><li>UptimeRobot: 업타임 (무료)</li></ul></div>
+            </div>
+            <div class="sgate"><div class="sgate-t">▶ 다음 단계 이동 조건</div><ul><li>프로덕션 배포 완료</li><li>모니터링 알림 동작 확인</li><li>실제 사용자 접근 가능 상태</li></ul></div>
+            <div class="stip"><strong>팁:</strong> Vercel + Supabase 조합으로 인프라 관리 없이 월 $0~$25로 수백 명 트래픽을 감당할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sphase"><div class="sdot" style="background:#140a02">7</div>
+        <div class="scard">
+          <div class="scard-h"><div><div class="spname">📣 런칭 & 마케팅</div><div class="spperiod">Week 10–12</div></div><span class="sdur">2주</span></div>
+          <div class="scard-b">
+            <div class="scols">
+              <div><div class="scol-t">런칭 전 필수</div><ul class="stasks"><li>랜딩 페이지 + OG 이미지</li><li>이용약관 & 개인정보처리방침</li><li>고객센터 이메일 설정</li><li>SEO 기초 (메타 태그, sitemap.xml)</li><li>GA4 + PostHog 이벤트 추적</li></ul></div>
+              <div><div class="scol-t">1인 채널 우선순위</div><ul class="stasks"><li>Product Hunt (글로벌, 무료)</li><li>관련 Reddit 커뮤니티</li><li>트위터/X 빌드인퍼블릭</li><li>개발 블로그 (빌드로그 SEO)</li><li>인디해커스 / Hacker News</li><li>국내: 네이버 카페·오픈채팅</li></ul></div>
+            </div>
+            <div class="sgate"><div class="sgate-t">▶ 다음 단계 이동 조건</div><ul><li>첫 유료 사용자 1명 확보</li><li>첫 100명 가입자 달성</li><li>Week 1 리텐션 20% 이상</li></ul></div>
+            <div class="stip"><strong>팁:</strong> 첫 100명은 광고가 아닌 커뮤니티에서 옵니다. MRR $500 달성 전에는 광고비를 쓰지 마세요.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sphase"><div class="sdot" style="background:#0a0501">8</div>
+        <div class="scard">
+          <div class="scard-h"><div><div class="spname">📊 운영 & 지표 관리</div><div class="spperiod">런칭 후 상시</div></div><span class="sdur">상시</span></div>
+          <div class="scard-b">
+            <div class="scols">
+              <div><div class="scol-t">주간 운영 루틴</div><ul class="stasks"><li>핵심 지표 체크 (DAU, MRR, 리텐션)</li><li>Sentry 에러 리포트 확인·수정</li><li>사용자 피드백 수집·분류</li><li>지원 이메일 응대</li><li>다음 주 개발 우선순위 재정렬</li></ul></div>
+              <div><div class="scol-t">1인 서비스 핵심 지표</div><ul class="stasks"><li>MRR (월 반복 수익) — 생존 지표</li><li>Day-7 리텐션 — 핵심 건강 지표</li><li>Churn Rate (이탈률)</li><li>DAU/MAU (스티키니스)</li><li>NPS / CSAT (만족도)</li></ul></div>
+            </div>
+            <div class="stip"><strong>팁:</strong> MRR $500 달성 전에는 새 기능 추가보다 기존 기능 리텐션 개선에 집중. 새 기능 10개 < 기존 기능 개선 1개.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sphase"><div class="sdot" style="background:#050200">9</div>
+        <div class="scard">
+          <div class="scard-h"><div><div class="spname">🔧 유지보수 & 스케일업</div><div class="spperiod">3개월 이후</div></div><span class="sdur">3개월+</span></div>
+          <div class="scard-b">
+            <div class="scols">
+              <div><div class="scol-t">기술 부채 관리</div><ul class="stasks"><li>기술 부채 트래커 운영 (Notion 테이블)</li><li>의존성 업데이트 (월 1회, Dependabot)</li><li>코드 리팩토링 (기능 추가 전 20% 시간)</li><li>느린 쿼리 모니터링·최적화</li><li>보안 업데이트 정기 점검</li></ul></div>
+              <div><div class="scol-t">스케일업 신호 & 대응</div><ul class="stasks"><li>응답 시간 증가 → 캐싱(Redis) 도입</li><li>DB 부하 → 읽기 복제본 추가</li><li>기능 요청 폭증 → 채용 검토</li><li>MRR $3K+ → 유료 인프라 전환</li><li>스케일 업보다 스케일 아웃 우선</li></ul></div>
+            </div>
+            <div class="stip"><strong>팁:</strong> Vercel Edge Functions + CDN 캐싱만으로 서버 증설 없이 10배 트래픽을 감당할 수 있는 경우가 많습니다.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /stl -->
+  </div>
+
+  <!-- 하지 말 것 -->
+  <div class="sb">
+    <div class="sl">Anti-Patterns</div>
+    <div class="st">🚫 1인 개발자 금지 목록</div>
+    <div class="sd">경험에서 나온 실수 목록. 알고 있으면 돌아가지 않습니다.</div>
+    <div class="donts">
+      <div class="donts-t">⛔ 초기에 절대 하지 말 것</div>
+      <ul class="dont-list">
+        <li><strong>마이크로서비스 초기 도입</strong>유저 10명 시점에 MSA는 운영 오버헤드만 만듭니다. 모놀리스로 시작하세요.</li>
+        <li><strong>관리자 페이지 과설계</strong>초기엔 Supabase Studio로 충분합니다. 관리자 UI에 2주 쓰지 마세요.</li>
+        <li><strong>기능 요청 즉시 구현</strong>요청이 온다고 바로 만들면 방향을 잃습니다. 10명 이상 요청 시 고려하세요.</li>
+        <li><strong>지표 없이 광고 집행</strong>리텐션 20% 미달이면 광고는 돈 낭비. 먼저 리텐션을 고치세요.</li>
+        <li><strong>무료 사용자 트래픽 자랑</strong>무료 10,000명보다 유료 10명이 더 중요합니다.</li>
+        <li><strong>완벽한 코드 집착</strong>기술 부채는 나중에 갚아도 됩니다. 지금은 동작이 우선입니다.</li>
+        <li><strong>혼자 모든 기술 스택 개발</strong>결제, 인증, 이메일은 SaaS로 해결. 직접 구현은 시간 낭비입니다.</li>
+        <li><strong>100% 테스트 커버리지</strong>결제·인증·핵심 기능만 테스트. 나머지는 나중에 필요할 때 추가합니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sb"><div class="sl">Min Docs</div><div class="st">최소 필수 문서 8종</div>
+    <div class="tw"><table>
+      <thead><tr><th>문서</th><th>목적</th><th>형식</th><th>업데이트</th><th>중요도</th></tr></thead>
+      <tbody>
+        <tr><td><div class="tn">README.md</div><div class="td2">프로젝트 개요·설치·실행·환경 변수</div></td><td>6개월 후 내가 다시 봐도 이해</td><td>GitHub</td><td>기능 변경 시</td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">CHANGELOG.md</div><div class="td2">버전별 추가/변경/삭제 기능 기록</div></td><td>사용자 소통, 개인 성과 기록</td><td>Markdown</td><td>배포 시마다</td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">.env.example</div><div class="td2">필요한 환경 변수 목록 + 설명 (값 제외)</div></td><td>배포 설정 실수 방지</td><td>파일</td><td>변경 시</td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">ERD (DB 스키마)</div><div class="td2">테이블 구조와 관계 다이어그램</div></td><td>마이그레이션, 기억 보조</td><td>dbdiagram.io</td><td>스키마 변경 시</td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">MVP 기능 목록</div><div class="td2">만들 것 / 안 만들 것 명확히</div></td><td>스코프 크리프 방지</td><td>Notion</td><td>분기별</td><td><span class="badge bm">필수</span></td></tr>
+        <tr><td><div class="tn">배포 체크리스트</div><div class="td2">배포 전 확인 항목 15개</div></td><td>실수로 인한 장애 예방</td><td>Notion</td><td>프로세스 변경 시</td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">주간 지표 메모</div><div class="td2">DAU, 매출, 버그, 주요 이슈</div></td><td>성장 추이 파악, 동기부여</td><td>Notion</td><td>매주</td><td><span class="badge br">권장</span></td></tr>
+        <tr><td><div class="tn">사용자 피드백 로그</div><div class="td2">받은 피드백, 처리 여부, 우선순위</div></td><td>로드맵 우선순위 근거</td><td>Notion</td><td>수시</td><td><span class="badge br">권장</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sb"><div class="sl">Stack</div><div class="st">1인 추천 기술 스택</div>
+    <div class="tgrid">
+      <div class="tcat"><div class="tcat-t">Frontend</div><div class="tpills"><span class="tp">Next.js 15</span><span class="tp">Tailwind</span><span class="tp">shadcn/ui</span></div></div>
+      <div class="tcat"><div class="tcat-t">BaaS</div><div class="tpills"><span class="tp">Supabase</span><span class="tp">PlanetScale</span><span class="tp">Neon</span></div></div>
+      <div class="tcat"><div class="tcat-t">배포</div><div class="tpills"><span class="tp">Vercel</span><span class="tp">Railway</span><span class="tp">Fly.io</span></div></div>
+      <div class="tcat"><div class="tcat-t">결제</div><div class="tpills"><span class="tp">Toss Payments</span><span class="tp">Stripe</span><span class="tp">Lemonsqueezy</span></div></div>
+      <div class="tcat"><div class="tcat-t">AI 코딩</div><div class="tpills"><span class="tp">Cursor</span><span class="tp">v0.dev</span><span class="tp">Copilot</span></div></div>
+      <div class="tcat"><div class="tcat-t">분석</div><div class="tpills"><span class="tp">GA4</span><span class="tp">PostHog</span><span class="tp">Mixpanel</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TAB: 일정·템플릿
+══════════════════════════════════ -->
+<div id="t-sched" class="panel">
+  <div class="ph" style="background:#f5f5f5;border-color:#d0d0d0">
+    <div class="ph-icon" style="background:var(--sched);color:#fff">📅</div>
+    <div>
+      <div class="ph-title" style="color:var(--sched)">일정 관리 공통 문서 & 템플릿</div>
+      <div class="ph-sub">전 직무 공통 · 클릭해서 펼치고 📋 복사 버튼으로 가져가세요</div>
+    </div>
+  </div>
+
+  <!-- 문서 흐름 설명 -->
+  <div class="sb">
+    <div class="sl">Document Flow</div>
+    <div class="st">일정 관리 문서 흐름</div>
+    <div class="sd">각 문서는 독립적이 아니라 프로젝트 사이클 안에서 연결됩니다.</div>
+    <div class="doc-flow">
+      <div class="df-step" style="background:#f9f6f0"><div class="df-num">착수</div><div class="df-title">WBS</div><div class="df-doc">전체 작업 계획</div></div>
+      <div class="df-step" style="background:#f5f2ec"><div class="df-num">실행</div><div class="df-title">스프린트 계획서</div><div class="df-doc">2주 단위 실행</div></div>
+      <div class="df-step" style="background:#f2efe8"><div class="df-num">소통</div><div class="df-title">회의록 / 주간보고</div><div class="df-doc">팀·이해관계자</div></div>
+      <div class="df-step" style="background:#eeeae2"><div class="df-num">관리</div><div class="df-title">리스크 레지스터</div><div class="df-doc">리스크 추적</div></div>
+      <div class="df-step" style="background:#ece8de"><div class="df-num">점검</div><div class="df-title">월간 KPI 리포트</div><div class="df-doc">성과 측정</div></div>
+      <div class="df-step" style="background:#e8e4da"><div class="df-num">종료</div><div class="df-title">완료 보고서</div><div class="df-doc">교훈·인수인계</div></div>
+    </div>
+
+    <div class="callout" style="background:#f8f8f8;border-color:#c0c0c0">
+      <span class="callout-icon">ℹ️</span>
+      <div><strong>애자일이 아닌 환경이라면?</strong>스프린트 계획서 대신 <strong>월간 실행 계획표</strong>나 <strong>칸반 보드</strong>를 사용하세요. 하단 칸반 템플릿을 참고하세요.</div>
+    </div>
+  </div>
+
+  <!-- 일정 문서 개요 -->
+  <div class="sb">
+    <div class="sl">Schedule Overview</div><div class="st">핵심 일정 관리 문서</div>
+    <div class="scards">
+      <div class="scrd"><div class="scrd-h"><span class="scrd-t">📊 WBS</span><span class="scycle">착수 시</span></div><div class="scrd-b"><ul class="sitems"><li>전체 작업 계층적 분류, 태스크 단위 생성</li><li>담당자·시작일·종료일·우선순위 할당</li><li>진척률 % 추적 및 병목 조기 발견</li></ul></div></div>
+      <div class="scrd"><div class="scrd-h"><span class="scrd-t">🔁 스프린트 계획서</span><span class="scycle">2주 단위</span></div><div class="scrd-b"><ul class="sitems"><li>스프린트 목표(Sprint Goal) 명확히 정의</li><li>팀 속도(Velocity) 기반 용량 계획</li><li>번다운 차트, 리뷰·회고 일정 포함</li></ul></div></div>
+      <div class="scrd"><div class="scrd-h"><span class="scrd-t">📝 회의록 (MoM)</span><span class="scycle">회의 후 24h</span></div><div class="scrd-b"><ul class="sitems"><li>안건·논의·결정·액션 아이템 기록</li><li>액션 아이템에 담당자·기한·상태 명시</li><li>공유 후 확인 요청 필수</li></ul></div></div>
+      <div class="scrd"><div class="scrd-h"><span class="scrd-t">⚠️ 리스크 레지스터</span><span class="scycle">수시 업데이트</span></div><div class="scrd-b"><ul class="sitems"><li>확률 × 영향도 심각도 매트릭스</li><li>수용/완화/회피/전가 전략 선택</li><li>주간 리뷰 시 정기 업데이트</li></ul></div></div>
+      <div class="scrd"><div class="scrd-h"><span class="scrd-t">📈 주간 업무 보고</span><span class="scycle">매주 금요일</span></div><div class="scrd-b"><ul class="sitems"><li>완료/계획/이슈·블로커 3단 구조</li><li>KPI 지표 변화 포함</li><li>이해관계자 공유용 요약 별도 작성</li></ul></div></div>
+      <div class="scrd"><div class="scrd-h"><span class="scrd-t">📉 월간 KPI 리포트</span><span class="scycle">매월 1일</span></div><div class="scrd-b"><ul class="sitems"><li>전월 KPI 실적 vs 목표 달성률</li><li>미달성 원인 분석·당월 개선 방안</li><li>경영진·팀 전체 공유</li></ul></div></div>
+    </div>
+  </div>
+
+  <!-- 복사 가능 템플릿 -->
+  <div class="sb">
+    <div class="sl">Templates</div><div class="st">복사해서 바로 쓰는 템플릿</div>
+    <div class="tmpl-list">
+
+      <div class="tmpl-item" id="s-mom">
+        <div class="tmpl-hd" onclick="tog('s-mom')"><div class="tmpl-hl"><span class="tmpl-ic">📝</span><div><div class="tmpl-nm">회의록 (MoM)</div><div class="tmpl-ds">안건·논의·결정·액션 아이템을 체계적으로 기록하는 표준 양식</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>MoM · Minutes of Meeting</span><button class="cbtn" onclick="cp('s-mom',this)">📋 복사</button></div>
+<pre class="tmpl-code">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 회의록 (Minutes of Meeting)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+회의명:
+일시:      YYYY-MM-DD (요일) HH:MM ~ HH:MM
+장소/링크:
+참석자:    [이름 (역할), ...]
+불참자:    [이름] — 사유:
+작성자:
+
+📌 안건 (Agenda)
+  1.
+  2.
+  3.
+
+💬 논의 내용
+[안건 1: 제목]
+  -
+  의견: [이름] — "[의견]"
+
+[안건 2: 제목]
+  -
+
+✅ 결정 사항
+  -
+  -
+
+🎯 액션 아이템
+| # | 내용 | 담당자 | 기한       | 상태 |
+|---|------|--------|------------|------|
+| 1 |      |        | YYYY-MM-DD | 대기 |
+| 2 |      |        | YYYY-MM-DD | 대기 |
+
+📅 다음 회의
+  일시:
+  예정 안건:</pre></div>
+      </div>
+
+      <div class="tmpl-item" id="s-wbs">
+        <div class="tmpl-hd" onclick="tog('s-wbs')"><div class="tmpl-hl"><span class="tmpl-ic">📊</span><div><div class="tmpl-nm">WBS (작업 분류 체계)</div><div class="tmpl-ds">프로젝트 전체 작업을 계층적으로 분류하고 일정·담당자를 관리하는 표</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>WBS · Work Breakdown Structure</span><button class="cbtn" onclick="cp('s-wbs',this)">📋 복사</button></div>
+<pre class="tmpl-code">프로젝트: [이름]  |  PM: [이름]
+시작: YYYY-MM-DD  |  종료: YYYY-MM-DD
+
+| ID  | 작업명                    | 담당자 | 시작일     | 종료일     | 진척 | 산출물          | 우선순위 |
+|-----|---------------------------|--------|------------|------------|------|-----------------|----------|
+| 1.0 | 요구사항 분석             |        |            |            |  0%  | SRS 문서        | 높음     |
+| 1.1 | ├ 이해관계자 인터뷰       |        |            |            |  0%  | 인터뷰 노트     | 높음     |
+| 1.2 | └ 요구사항 명세 작성      |        |            |            |  0%  | SRS v1.0        | 높음     |
+| 2.0 | 설계                      |        |            |            |  0%  | 설계 문서 세트  | 높음     |
+| 2.1 | ├ 시스템 아키텍처         |        |            |            |  0%  | Tech Spec       | 높음     |
+| 2.2 | ├ DB 설계 (ERD)           |        |            |            |  0%  | ERD             | 높음     |
+| 2.3 | └ 와이어프레임            |        |            |            |  0%  | Figma 파일      | 중간     |
+| 3.0 | 개발                      |        |            |            |  0%  | 소스코드        | 높음     |
+| 3.1 | ├ 백엔드 API              |        |            |            |  0%  | API + 명세      | 높음     |
+| 3.2 | └ 프론트엔드              |        |            |            |  0%  | UI 코드         | 높음     |
+| 4.0 | QA / 테스트               |        |            |            |  0%  | QA 보고서       | 높음     |
+| 5.0 | 배포                      |        |            |            |  0%  | 릴리즈 노트     | 높음     |
+
+전체 진척: 0%  |  리스크:  |  다음 마일스톤: YYYY-MM-DD</pre></div>
+      </div>
+
+      <div class="tmpl-item" id="s-sprint">
+        <div class="tmpl-hd" onclick="tog('s-sprint')"><div class="tmpl-hl"><span class="tmpl-ic">🔁</span><div><div class="tmpl-nm">스프린트 계획서 (Agile)</div><div class="tmpl-ds">2주 스프린트의 목표·백로그·완료 기준을 정의하는 문서</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>Sprint Planning · Agile</span><button class="cbtn" onclick="cp('s-sprint',this)">📋 복사</button></div>
+<pre class="tmpl-code">Sprint #[번호]  |  기간: YYYY-MM-DD ~ YYYY-MM-DD (2주)
+스프린트 목표: [이 스프린트가 끝나면 무엇이 달라지는가?]
+
+📋 백로그 아이템
+| ID     | 스토리 / 태스크    | SP | 담당자 | 우선순위 | 상태 |
+|--------|--------------------|----|--------|----------|------|
+| US-001 |                    | 3  |        | Must     | 할일 |
+| US-002 |                    | 5  |        | Must     | 할일 |
+| BUG-01 |                    | 1  |        | Must     | 할일 |
+
+합계: __ SP  |  팀 Velocity: __ SP  |  여유분: __ SP
+
+✅ 완료 기준 (Definition of Done)
+[ ] 코드 리뷰 승인 (최소 1인)
+[ ] 단위 테스트 통과
+[ ] QA 시나리오 통과
+[ ] 스테이징 배포 확인
+[ ] 관련 문서 업데이트
+
+📅 주요 일정
+  데일리 스탠드업:  매일 09:30 (15분)
+  스프린트 리뷰:   YYYY-MM-DD 14:00
+  스프린트 회고:   YYYY-MM-DD 15:00</pre></div>
+      </div>
+
+      <div class="tmpl-item" id="s-kanban">
+        <div class="tmpl-hd" onclick="tog('s-kanban')"><div class="tmpl-hl"><span class="tmpl-ic">🗂️</span><div><div class="tmpl-nm">월간 실행 계획표 (칸반 / 비애자일)</div><div class="tmpl-ds">스프린트 없는 환경에서 월 단위로 작업을 관리하는 실행 계획 양식</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>Monthly Kanban Plan · 비애자일 환경</span><button class="cbtn" onclick="cp('s-kanban',this)">📋 복사</button></div>
+<pre class="tmpl-code">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+YYYY년 MM월 실행 계획표
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+담당자: [이름]  |  작성일: YYYY-MM-DD
+
+📌 이달의 목표 (3개 이하)
+  1.
+  2.
+  3.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🟢 할 일 (Backlog)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+| # | 작업 내용         | 우선순위 | 예상 소요 | 기한       |
+|---|-------------------|----------|-----------|------------|
+| 1 |                   | 높음     | 3일       | YYYY-MM-DD |
+| 2 |                   | 중간     | 1일       | YYYY-MM-DD |
+| 3 |                   | 낮음     | 2일       | YYYY-MM-DD |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔵 진행 중 (In Progress)   [최대 3개 WIP 제한]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+| # | 작업 내용         | 시작일     | 진척 | 블로커     |
+|---|-------------------|------------|------|------------|
+|   |                   |            | 50%  |            |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ 완료 (Done)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+| # | 작업 내용 | 완료일     | 산출물           |
+|---|-----------|------------|------------------|
+|   |           | YYYY-MM-DD |                  |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 이달 회고 (월말 작성)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+완료: __개 / 계획: __개 (달성률: __%  )
+잘된 점:
+개선점:
+다음 달 조정사항:</pre></div>
+      </div>
+
+      <div class="tmpl-item" id="s-risk">
+        <div class="tmpl-hd" onclick="tog('s-risk')"><div class="tmpl-hl"><span class="tmpl-ic">⚠️</span><div><div class="tmpl-nm">리스크 레지스터</div><div class="tmpl-ds">프로젝트 전체 리스크를 식별·평가·추적하는 관리 문서</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>Risk Register · 리스크 관리 문서</span><button class="cbtn" onclick="cp('s-risk',this)">📋 복사</button></div>
+<pre class="tmpl-code">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+리스크 레지스터 (Risk Register)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+프로젝트: [이름]  |  최종 수정: YYYY-MM-DD  |  관리자: [이름]
+
+[심각도 = 확률 점수 × 영향도 점수]
+확률: 높음(3) / 중간(2) / 낮음(1)
+영향도: 높음(3) / 중간(2) / 낮음(1)
+심각도: 7-9 → High | 4-6 → Medium | 1-3 → Low
+
+| ID   | 카테고리 | 리스크 설명          | 확률 | 영향 | 심각도 | 대응 전략                    | 오너  | 기한       | 상태     |
+|------|----------|----------------------|------|------|--------|------------------------------|-------|------------|----------|
+| R001 | 일정     | 핵심 개발자 이탈     | 낮음 | 높음 | Medium | 문서화 강화, 버스팩터 관리   | [PM]  | 상시       | 모니터링 |
+| R002 | 기술     | 외부 API 서비스 중단 | 낮음 | 높음 | Medium | 대체 API 사전 조사           | [Dev] | YYYY-MM-DD | 대기     |
+| R003 | 요구사항 | 스코프 크리프        | 높음 | 중간 | High   | 변경 요청 공식 프로세스 수립 | [PM]  | 상시       | 활성     |
+| R004 |          |                      |      |      |        |                              |       |            | 대기     |
+
+대응 전략:
+  수용(Accept): 리스크 발생 시 그대로 감수
+  완화(Mitigate): 발생 확률·영향 사전 감소
+  회피(Avoid): 리스크 요인 자체 제거
+  전가(Transfer): 보험·외주로 책임 이전</pre></div>
+      </div>
+
+      <div class="tmpl-item" id="s-weekly">
+        <div class="tmpl-hd" onclick="tog('s-weekly')"><div class="tmpl-hl"><span class="tmpl-ic">📈</span><div><div class="tmpl-nm">주간 업무 보고서</div><div class="tmpl-ds">완료·계획·이슈를 매주 팀과 공유하는 표준 보고 양식</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>Weekly Status Report</span><button class="cbtn" onclick="cp('s-weekly',this)">📋 복사</button></div>
+<pre class="tmpl-code">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+주간 업무 보고서
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+이름:           작성일: YYYY-MM-DD (금)
+보고 주차:      YYYY-MM-DD ~ YYYY-MM-DD (N주차)
+
+✅ 이번 주 완료
+| 업무 내용 | 산출물/결과 | 진척률 |
+|-----------|-------------|--------|
+|           |             | 100%   |
+|           |             |  80%   |
+
+📅 다음 주 계획
+| 업무 내용 | 예상 산출물 | 우선순위 |
+|-----------|-------------|----------|
+|           |             | 높음     |
+|           |             | 중간     |
+
+⚠️ 이슈 & 블로커
+| 이슈 내용 | 영향도 | 요청 사항 | 담당자 |
+|-----------|--------|-----------|--------|
+|           | 높음   |           |        |
+
+이슈 없음: [ ]
+
+📊 KPI 현황
+| 지표명 | 이번 주 | 전주 대비 | 목표 | 달성률 |
+|--------|---------|-----------|------|--------|
+|        |         | ▲ N%      |      |  N%    |</pre></div>
+      </div>
+
+      <div class="tmpl-item" id="s-kpi">
+        <div class="tmpl-hd" onclick="tog('s-kpi')"><div class="tmpl-hl"><span class="tmpl-ic">📉</span><div><div class="tmpl-nm">월간 KPI 리포트</div><div class="tmpl-ds">전월 지표 실적과 당월 개선 방안을 정리하는 월간 성과 보고서</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>Monthly KPI Report</span><button class="cbtn" onclick="cp('s-kpi',this)">📋 복사</button></div>
+<pre class="tmpl-code">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+월간 KPI 리포트 — YYYY년 MM월
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+작성일: YYYY-MM-DD  |  작성자: [이름]
+
+0. 이달의 한 줄 요약
+"[이번 달 성과를 한 문장으로]"
+
+1. KPI 달성 현황
+| 지표명       | 전월 실적 | 당월 목표 | 당월 실적 | 달성률 | 추이    |
+|--------------|-----------|-----------|-----------|--------|---------|
+| DAU          | 1,200     | 1,500     | 1,380     | 92%    | ▲ 15%  |
+| 전환율       | 3.2%      | 4.0%      | 3.7%      | 92.5%  | ▲ 0.5p |
+| MRR          | 420만원   | 500만원   | 475만원   | 95%    | ▲ 13%  |
+
+전체 달성률: __%  |  ✅ __개 달성 / ❌ __개 미달성
+
+2. 잘된 점 (Wins)
+  - [구체적 성과와 원인]
+
+3. 미달성 원인 분석
+  [미달성 지표]
+  원인: [구체적 분석]
+  개선 방안: [다음 달 액션]
+
+4. 다음 달 목표
+| 지표명 | 목표 | 근거 |
+|--------|------|------|
+|        |      |      |</pre></div>
+      </div>
+
+      <div class="tmpl-item" id="s-deploy">
+        <div class="tmpl-hd" onclick="tog('s-deploy')"><div class="tmpl-hl"><span class="tmpl-ic">🚀</span><div><div class="tmpl-nm">배포 체크리스트</div><div class="tmpl-ds">프로덕션 배포 전 빠짐없이 확인해야 할 항목 체크리스트</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>Deployment Checklist</span><button class="cbtn" onclick="cp('s-deploy',this)">📋 복사</button></div>
+<pre class="tmpl-code">🚀 프로덕션 배포 체크리스트
+버전: v[N.N.N]  |  배포일: YYYY-MM-DD HH:MM
+배포자: [이름]  |  승인자: [이름]
+
+── 코드 & 테스트 ────────────────────
+[ ] main 브랜치 최신 코드 머지 확인
+[ ] CI 파이프라인 통과 (테스트 초록)
+[ ] 코드 리뷰 승인 완료
+[ ] 스테이징 배포 및 검증 완료
+[ ] 회귀 테스트 (기존 기능 정상 동작)
+
+── DB & 마이그레이션 ────────────────
+[ ] DB 마이그레이션 스크립트 검토
+[ ] 롤백 스크립트 준비
+[ ] DB 백업 실행·확인
+[ ] 스테이징 DB 마이그레이션 사전 실행
+
+── 인프라 & 설정 ────────────────────
+[ ] 환경 변수 프로덕션 설정 확인
+[ ] 외부 API 키 유효성 확인
+[ ] HTTPS 인증서 유효기간 확인 (30일+)
+[ ] CDN 캐시 무효화 계획 수립
+
+── 모니터링 & 알림 ──────────────────
+[ ] Sentry 에러 트래킹 활성 확인
+[ ] 슬랙 배포 알림 채널 준비
+[ ] 롤백 절차 숙지 (5분 내 가능해야 함)
+
+── 배포 후 30분 확인 ────────────────
+[ ] 에러율 0% 유지 (Sentry)
+[ ] 응답 시간 정상 범위
+[ ] 핵심 플로우 수동 테스트
+[ ] 로그 이상 없음
+[ ] CHANGELOG.md 업데이트</pre></div>
+      </div>
+
+      <div class="tmpl-item" id="s-matrix">
+        <div class="tmpl-hd" onclick="tog('s-matrix')"><div class="tmpl-hl"><span class="tmpl-ic">🗺️</span><div><div class="tmpl-nm">직무 × 문서 우선순위 매트릭스</div><div class="tmpl-ds">6개 직무별로 어떤 문서가 필수/권장/선택인지 한눈에 보는 참조표</div></div></div><span class="tmpl-cv">▶</span></div>
+        <div class="tmpl-bd"><div class="tmpl-act"><span>Document Priority Matrix by Role</span><button class="cbtn" onclick="cp('s-matrix',this)">📋 복사</button></div>
+<pre class="tmpl-code">직무별 문서 우선순위 매트릭스
+🔴 필수(대부분 환경에서 기본 요구)
+🟡 권장(팀 규모·단계에 따라 필요)
+⚪ 선택(특정 산업·조직·규모에서 유용)
+
+| 문서                    | 💻개발 | 📋기획 | 📊데이터 | 🎨디자인 | 📣마케팅 | 🏗️인프라 |
+|-------------------------|--------|--------|----------|----------|----------|----------|
+| 프로젝트 헌장           |   🟡   |   🔴   |    🟡    |    🟡    |    🟡    |    🟡    |
+| 요구사항 명세 (SRS)     |   🔴   |   🔴   |    ⚪    |    🟡    |    ⚪    |    🟡    |
+| WBS / 스프린트 보드     |   🔴   |   🔴   |    🟡    |    🟡    |    🟡    |    🔴    |
+| 기술 설계 (Tech Spec)   |   🔴   |   ⚪   |    🟡    |    ⚪    |    ⚪    |    🔴    |
+| API 명세서              |   🔴   |   🟡   |    ⚪    |    ⚪    |    ⚪    |    🟡    |
+| ERD / DB 설계서         |   🔴   |   ⚪   |    🔴    |    ⚪    |    ⚪    |    🔴    |
+| 회의록 (MoM)            |   🟡   |   🔴   |    🟡    |    🟡    |    🟡    |    🟡    |
+| 리스크 관리 문서        |   🟡   |   🔴   |    🟡    |    ⚪    |    🟡    |    🔴    |
+| 테스트 계획서           |   🟡   |   ⚪   |    ⚪    |    🟡    |    ⚪    |    🟡    |
+| UX 리서치 보고서        |   ⚪   |   🟡   |    ⚪    |    🔴    |    🟡    |    ⚪    |
+| 디자인 시스템           |   ⚪   |   ⚪   |    ⚪    |    🔴    |    ⚪    |    ⚪    |
+| 마케팅 전략서           |   ⚪   |   🟡   |    ⚪    |    ⚪    |    🔴    |    ⚪    |
+| 캠페인 결과 보고서      |   ⚪   |   ⚪   |    🟡    |    ⚪    |    🔴    |    ⚪    |
+| 데이터 사전             |   ⚪   |   ⚪   |    🔴    |    ⚪    |    ⚪    |    ⚪    |
+| 지표 정의서             |   ⚪   |   🔴   |    🔴    |    ⚪    |    🔴    |    ⚪    |
+| 인프라 구성도           |   🟡   |   ⚪   |    🟡    |    ⚪    |    ⚪    |    🔴    |
+| 장애 대응 Runbook       |   🟡   |   ⚪   |    ⚪    |    ⚪    |    ⚪    |    🔴    |
+| KPI 대시보드            |   🟡   |   🔴   |    🔴    |    ⚪    |    🔴    |    🟡    |
+| 변경 관리 로그          |   🟡   |   🟡   |    ⚪    |    🟡    |    ⚪    |    🔴    |
+| 배포 체크리스트         |   🔴   |   ⚪   |    ⚪    |    ⚪    |    ⚪    |    🔴    |
+| 장애 사후 보고서        |   🟡   |   ⚪   |    ⚪    |    ⚪    |    ⚪    |    🔴    |</pre></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  직무별 산출물 & 역량 로드맵 가이드 v3.0 · 8탭 · 6직무 균형 구성 · 1인 개발자 로드맵 포함<br>
+  GitHub Pages 배포용 단일 HTML · 외부 JS 의존성 없음
+</footer>
+
+<script>
+function sw(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('t-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:document.querySelector('.nav').offsetTop-2,behavior:'smooth'});
+}
+function tog(id){
+  document.getElementById(id).classList.toggle('open');
+}
+function cp(id,btn){
+  const code=document.querySelector('#'+id+' .tmpl-code');
+  if(!code)return;
+  const text=code.textContent;
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>{
+      btn.textContent='✅ 복사됨!';btn.classList.add('ok');
+      setTimeout(()=>{btn.textContent='📋 복사';btn.classList.remove('ok');},2000);
+    });
+  }else{
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.style.cssText='position:fixed;opacity:0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');btn.textContent='✅ 복사됨!';btn.classList.add('ok');
+      setTimeout(()=>{btn.textContent='📋 복사';btn.classList.remove('ok');},2000);}
+    catch(e){btn.textContent='❌ 실패';}
+    document.body.removeChild(ta);
+  }
+}
+</script>
+</body>
+</html>
