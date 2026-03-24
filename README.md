@@ -1,5 +1,7 @@
 # JobBlueprint
 
+## link : https://chenluc1a.github.io/JobBlueprint/
+
 > 직무별 산출물 · 역량 로드맵 · 복사형 템플릿을 한 화면에서 — 단일 HTML 파일
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-brightgreen?logo=github)](https://[username].github.io/JobBlueprint)
